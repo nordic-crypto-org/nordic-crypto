@@ -38,6 +38,7 @@ SOURCE_SITE = {
     "Finnish": "fi",
     "Icelandic": "is",
     "English": "en",
+    "German": "de",
 }
 _WS = re.compile(r"\s+")
 
