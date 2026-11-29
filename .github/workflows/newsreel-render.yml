@@ -52,7 +52,7 @@ jobs:
           curl -fL --retry 3 -o mapping_00109-model.pth.tar https://github.com/OpenTalker/SadTalker/releases/download/v0.0.2-rc/mapping_00109-model.pth.tar
           curl -fL --retry 3 -o SadTalker_V0.0.2_256.safetensors https://github.com/OpenTalker/SadTalker/releases/download/v0.0.2-rc/SadTalker_V0.0.2_256.safetensors
           echo "SADTALKER=$RUNNER_TEMP/sadtalker" >> "$GITHUB_ENV"
-      - name: Wav2Lip (older issues: lip-sync the anchor to the TTS voice)
+      - name: "Wav2Lip (older issues: lip-sync the anchor to the TTS voice)"
         if: steps.anchor.outputs.need == 'true' && steps.anchor.outputs.method != 'talkinghead'
         run: |
           set -euo pipefail
