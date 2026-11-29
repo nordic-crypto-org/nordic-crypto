@@ -1,7 +1,7 @@
 {
  "api_version": "1",
  "name": "Nordic Crypto",
- "generated_at": "2026-11-28T21:00:49+00:00",
+ "generated_at": "2026-11-29T02:13:07+00:00",
  "preview": false,
  "kind": "markets",
  "disclaimer": "Market data, not investment advice. Each figure is the value published by the named exchange at fetched_at. Nordic Crypto does not set these prices and does not tell anyone to buy or sell.",
@@ -25,7 +25,7 @@
   "cors": true,
   "note": "Norwegian exchange (also lists DKK pairs). last, high, low, volume and change come from GET /v2/markets/{market}. bid and ask come from GET /v2/markets/tickers. The public payload does not name a 24-hour window on those fields.",
   "status": "ok",
-  "fetched_at": "2026-11-28T21:00:47+00:00",
+  "fetched_at": "2026-11-29T02:13:04+00:00",
   "error": null,
   "ticker_count": 6
  },
@@ -37,23 +37,23 @@
    "exchange_symbol": "BTCNOK",
    "base": "BTC",
    "quote": "NOK",
-   "last": "604999.99",
-   "bid": "582500.0000000000000000",
+   "last": "582000.00",
+   "bid": "581500.0000000000000000",
    "ask": "604999.9900000000000000",
    "exchange": {
     "id": "firi",
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-11-28T21:00:47+00:00",
+   "fetched_at": "2026-11-29T02:13:04+00:00",
    "source_url": "https://api.firi.com/v2/markets/BTCNOK",
-   "volume_base": "0.13",
+   "volume_base": "0.16",
    "volume_quote": null,
    "volume_base_24h": null,
    "volume_quote_24h": null,
    "high": "604999.99",
    "low": "581100.00",
-   "change_pct": "0"
+   "change_pct": "-3.8"
   },
   {
    "id": "firi:ETH-NOK",
@@ -61,7 +61,7 @@
    "exchange_symbol": "ETHNOK",
    "base": "ETH",
    "quote": "NOK",
-   "last": "17288.00",
+   "last": "16401.99",
    "bid": "16050.0100000000000000",
    "ask": "17288.0000000000000000",
    "exchange": {
@@ -69,15 +69,15 @@
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-11-28T21:00:47+00:00",
+   "fetched_at": "2026-11-29T02:13:04+00:00",
    "source_url": "https://api.firi.com/v2/markets/ETHNOK",
-   "volume_base": "0.00",
+   "volume_base": "0.29",
    "volume_quote": null,
    "volume_base_24h": null,
    "volume_quote_24h": null,
    "high": "17288.00",
-   "low": "17288.00",
-   "change_pct": "4.78"
+   "low": "16401.99",
+   "change_pct": "-0.59"
   },
   {
    "id": "firi:SOL-NOK",
@@ -86,14 +86,14 @@
    "base": "SOL",
    "quote": "NOK",
    "last": "706.00",
-   "bid": "691.0000000000000000",
+   "bid": "690.0100000000000000",
    "ask": "714.9900000000000000",
    "exchange": {
     "id": "firi",
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-11-28T21:00:47+00:00",
+   "fetched_at": "2026-11-29T02:13:04+00:00",
    "source_url": "https://api.firi.com/v2/markets/SOLNOK",
    "volume_base": "35.41",
    "volume_quote": null,
@@ -117,7 +117,7 @@
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-11-28T21:00:47+00:00",
+   "fetched_at": "2026-11-29T02:13:04+00:00",
    "source_url": "https://api.firi.com/v2/markets/XRPNOK",
    "volume_base": "1693.73",
    "volume_quote": null,
@@ -134,22 +134,22 @@
    "base": "ADA",
    "quote": "NOK",
    "last": "1.40",
-   "bid": "1.4100000000000000",
+   "bid": "1.4000000000000000",
    "ask": "1.4500000000000000",
    "exchange": {
     "id": "firi",
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-11-28T21:00:47+00:00",
+   "fetched_at": "2026-11-29T02:13:04+00:00",
    "source_url": "https://api.firi.com/v2/markets/ADANOK",
-   "volume_base": "17.59",
+   "volume_base": "0",
    "volume_quote": null,
    "volume_base_24h": null,
    "volume_quote_24h": null,
-   "high": "1.40",
-   "low": "1.40",
-   "change_pct": "-4.11"
+   "high": "0",
+   "low": "0",
+   "change_pct": "0"
   },
   {
    "id": "firi:USDC-NOK",
@@ -165,7 +165,7 @@
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-11-28T21:00:47+00:00",
+   "fetched_at": "2026-11-29T02:13:04+00:00",
    "source_url": "https://api.firi.com/v2/markets/USDCNOK",
    "volume_base": "0",
    "volume_quote": null,
