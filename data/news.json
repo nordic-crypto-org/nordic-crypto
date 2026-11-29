@@ -24,7 +24,7 @@
     "\\bkryptovaluta\\w*"
    ],
    "paywall": true,
-   "status": "pending",
+   "status": "rejected",
    "summary": null,
    "also_covered_by": [
     {
@@ -38,7 +38,8 @@
      "source_type": "national",
      "paywall": true
     }
-   ]
+   ],
+   "reject_reason": "E24 rewritten Bloomberg story about the WLFI price crash.; researcher 29.11; editor 2026-11-29"
   },
   {
    "id": "13cdccce1887",
@@ -63,8 +64,9 @@
     "\\bkryptovaluta\\w*"
    ],
    "paywall": false,
-   "status": "pending",
-   "summary": null
+   "status": "rejected",
+   "summary": null,
+   "reject_reason": "No crypto angle.; researcher 29.11; editor 2026-11-29"
   },
   {
    "id": "1bf23ffedbd4",
@@ -91,34 +93,93 @@
     "\\bkryptovaluta\\w*"
    ],
    "paywall": false,
-   "status": "pending",
-   "summary": null
+   "status": "rejected",
+   "summary": null,
+   "reject_reason": "Price talk.; researcher 29.11; editor 2026-11-29"
   },
   {
    "id": "3d69a5bd6fae",
-   "url": "https://kryptovalutaguiden.se/2026/11/schweiz-godkanner-57-lander-for-automatiskt-kryptoutbyte",
-   "title": "Schweiz godkänner 57 länder för automatiskt kryptoutbyte",
-   "title_en": null,
-   "source": "kryptovalutaguiden",
-   "source_name": "Kryptovalutaguiden",
+   "url": "https://www.sif.admin.ch/de/newnsb/hy3YlIU2OxQn",
+   "title": "Bundesrat genehmigt Partnerstaaten für den automatischen Informationsaustausch über Kryptowerte",
+   "title_en": "Swiss Federal Council approves partner states for automatic exchange of crypto-asset information",
+   "source": "sif",
+   "source_name": "SIF",
    "country": "SE",
-   "language": "Swedish",
+   "language": "German",
    "via": "kryptovalutaguiden",
    "seen_via": [
     "kryptovalutaguiden"
    ],
-   "published": "2026-11-28T16:01:32+00:00",
+   "published": "2026-11-25",
    "fetched": "2026-11-29T02:45:21+00:00",
    "topics": [
-    "crypto",
     "regulation"
    ],
    "matched": [
     "\\bkrypto(?!graf)\\w*"
    ],
    "paywall": false,
-   "status": "pending",
-   "summary": null
+   "status": "published",
+   "summary": "Switzerland's Federal Council on 25 November 2026 approved 57 partner states and territories for the automatic exchange of information on crypto-assets under the OECD Crypto-Asset Reporting Framework (CARF). The exchange is planned to start in 2028, and only with partner states that want to take part and that meet the OECD standard, including its requirements on confidentiality and data security. The approved group includes all EU member states — and thus Sweden, Denmark and Finland — as well as the United Kingdom and various G20 states.",
+   "approved_by": "Nordic Crypto redaktør",
+   "approved_at": "2026-11-29T04:45:22+01:00",
+   "primary_source": {
+    "name": "SIF / Federal Council, 25 November 2026, «Bundesrat genehmigt Partnerstaaten für den automatischen Informationsaustausch über Kryptowerte»",
+    "url": "https://www.sif.admin.ch/de/newnsb/hy3YlIU2OxQn"
+   },
+   "title_i18n": {
+    "nn": "Det sveitsiske forbundsrådet godkjenner partnarstatar for automatisk utveksling av opplysningar om kryptoaktiva",
+    "nb": "Det sveitsiske forbundsrådet godkjenner partnerstater for automatisk utveksling av opplysninger om kryptoaktiva",
+    "sv": "Schweiz förbundsråd godkänner partnerstater för automatiskt informationsutbyte om kryptotillgångar",
+    "da": "Det schweiziske forbundsråd godkender partnerstater til automatisk udveksling af oplysninger om kryptoaktiver",
+    "fi": "Sveitsin liittoneuvosto hyväksyy partnerivaltiot krypto-omaisuutta koskevaa automaattista tietojenvaihtoa varten",
+    "is": "Sambandsráð Sviss samþykkir samstarfsríki um sjálfvirkan upplýsingaskipti um dulritunareignir",
+    "zh": "瑞士联邦委员会批准加密资产信息自动交换的伙伴国",
+    "hi": "स्विस संघीय परिषद ने क्रिप्टो-संपत्ति सूचना के स्वचालित आदान-प्रदान के लिए भागीदार राज्यों को मंजूरी दी",
+    "es": "El Consejo Federal suizo aprueba Estados socios para el intercambio automático de información sobre criptoactivos",
+    "fr": "Le Conseil fédéral suisse approuve des États partenaires pour l’échange automatique de renseignements sur les cryptoactifs",
+    "ar": "المجلس الاتحادي السويسري يوافق على دول شريكة للتبادل التلقائي لمعلومات الأصول المشفرة",
+    "bn": "সুইস ফেডারেল কাউন্সিল ক্রিপ্টো-সম্পদ তথ্যের স্বয়ংক্রিয় বিনিময়ের জন্য অংশীদার রাষ্ট্র অনুমোদন করেছে",
+    "pt": "O Conselho Federal suíço aprova Estados parceiros para o intercâmbio automático de informações sobre criptoativos",
+    "ru": "Федеральный совет Швейцарии одобрил государства-партнёры для автоматического обмена информацией о криптоактивах",
+    "ur": "سوئس وفاقی کونسل نے کرپٹو اثاثہ جاتی معلومات کے خودکار تبادلے کے لیے شراکت دار ریاستوں کی منظوری دی",
+    "id": "Dewan Federal Swiss menyetujui negara mitra untuk pertukaran otomatis informasi aset kripto",
+    "ja": "スイス連邦参事会、暗号資産情報の自動的情報交換の相手国を承認",
+    "sw": "Baraza la Shirikisho la Uswisi limeidhinisha nchi washirika kwa ubadilishanaji otomatiki wa taarifa za mali za crypto",
+    "mr": "स्विस फेडरल परिषदेने क्रिप्टो-मालमत्ता माहितीच्या स्वयंचलित देवाणघेवाणीसाठी भागीदार राज्यांना मंजुरी दिली",
+    "fa": "شورای فدرال سوئیس دولت‌های شریک را برای تبادل خودکار اطلاعات دارایی‌های رمزارزی تصویب کرد",
+    "uk": "Федеральна рада Швейцарії схвалила держави-партнери для автоматичного обміну інформацією про криптоактиви",
+    "tr": "İsviçre Federal Konseyi, kripto varlık bilgilerinin otomatik değişimi için ortak devletleri onayladı",
+    "se": "Šveica lihttoráđđi dohkkeha ovttasbargoriikkain automatiseret diehtoeaihit kryptoopmodagaid birra"
+   },
+   "title_i18n_source": "Bundesrat genehmigt Partnerstaaten für den automatischen Informationsaustausch über Kryptowerte",
+   "summary_i18n": {
+    "nn": "Det sveitsiske forbundsrådet godkjende 25. november 2026 57 partnarstatar og territorium for automatisk utveksling av opplysningar om kryptoaktiva etter OECD-standarden Crypto-Asset Reporting Framework (CARF). Utvekslinga er planlagd å starte i 2028, og berre med partnarstatar som ønskjer å vere med og som oppfyller OECD-standarden, inkludert krava til konfidensialitet og datasikkerheit. Den godkjende gruppa omfattar alle EU-medlemsstatane — og dermed Sverige, Danmark og Finland — i tillegg til Storbritannia og ulike G20-statar.",
+    "nb": "Det sveitsiske forbundsrådet godkjente 25. november 2026 57 partnerstater og territorier for automatisk utveksling av opplysninger om kryptoaktiva etter OECD-standarden Crypto-Asset Reporting Framework (CARF). Utvekslingen er planlagt å starte i 2028, og bare med partnerstater som ønsker å være med og som oppfyller OECD-standarden, inkludert kravene til konfidensialitet og datasikkerhet. Den godkjente gruppen omfatter alle EU-medlemsstatene — og dermed Sverige, Danmark og Finland — i tillegg til Storbritannia og ulike G20-stater.",
+    "sv": "Schweiz förbundsråd godkände den 25 november 2026 57 partnerstater och territorier för automatiskt informationsutbyte om kryptotillgångar enligt OECD-standarden Crypto-Asset Reporting Framework (CARF). Utbytet planeras starta 2028, och endast med partnerstater som vill delta och som uppfyller OECD-standarden, inklusive kraven på konfidentialitet och datasäkerhet. Den godkända gruppen omfattar alla EU-medlemsstater — och därmed Sverige, Danmark och Finland — samt Storbritannien och olika G20-stater.",
+    "da": "Det schweiziske forbundsråd godkendte den 25. november 2026 57 partnerstater og territorier til automatisk udveksling af oplysninger om kryptoaktiver efter OECD-standarden Crypto-Asset Reporting Framework (CARF). Udvekslingen planlægges at starte i 2028, og kun med partnerstater, der ønsker at deltage, og som opfylder OECD-standarden, herunder kravene til fortrolighed og datasikkerhed. Den godkendte gruppe omfatter alle EU-medlemsstater — og dermed Sverige, Danmark og Finland — samt Storbritannien og forskellige G20-stater.",
+    "fi": "Sveitsin liittoneuvosto hyväksyi 25. marraskuuta 2026 57 partnerivaltiota ja aluetta krypto-omaisuutta koskevaan automaattiseen tietojenvaihtoon OECD:n Crypto-Asset Reporting Framework (CARF) -standardin mukaisesti. Tietojenvaihdon on määrä alkaa vuonna 2028, ja vain sellaisten partnerivaltioiden kanssa, jotka haluavat osallistua ja jotka täyttävät OECD-standardin, mukaan lukien luottamuksellisuutta ja tietoturvaa koskevat vaatimukset. Hyväksyttyyn ryhmään kuuluvat kaikki EU:n jäsenvaltiot — ja siten Ruotsi, Tanska ja Suomi — sekä Yhdistynyt kuningaskunta ja useita G20-valtioita.",
+    "is": "Sambandsráð Sviss samþykkti 25. nóvember 2026 57 samstarfsríki og yfirráðasvæði til sjálfvirkra upplýsingaskipta um dulritunareignir samkvæmt staðli OECD, Crypto-Asset Reporting Framework (CARF). Áætlað er að skiptin hefjist 2028, og aðeins við samstarfsríki sem vilja taka þátt og sem uppfylla staðal OECD, þ.m.t. kröfur um trúnað og öryggi gagna. Samþykkti hópurinn nær til allra aðildarríkja ESB — og þar með Svíþjóðar, Danmerkur og Finnlands — auk Bretlands og ýmissa G20-ríkja.",
+    "zh": "瑞士联邦委员会于 2026 年 11 月 25 日批准 57 个伙伴国家和地区，根据经合组织加密资产报告框架（CARF）自动交换加密资产信息。交换计划于 2028 年开始，且仅与愿意参加并符合经合组织标准（包括保密和数据安全要求）的伙伴国进行。获批范围包括所有欧盟成员国——因此也包括瑞典、丹麦和芬兰——以及英国和若干二十国集团国家。",
+    "hi": "स्विट्जरलैंड की संघीय परिषद ने 25 नवंबर 2026 को OECD क्रिप्टो-एसेट रिपोर्टिंग फ्रेमवर्क (CARF) के तहत क्रिप्टो-संपत्ति संबंधी जानकारी के स्वचालित आदान-प्रदान के लिए 57 भागीदार राज्यों और क्षेत्रों को मंजूरी दी। आदान-प्रदान 2028 में शुरू होना है, और केवल उन भागीदार राज्यों के साथ जो भाग लेना चाहते हैं और OECD मानक को पूरा करते हैं, जिनमें गोपनीयता और डेटा सुरक्षा की अपेक्षाएँ शामिल हैं। स्वीकृत समूह में सभी यूरोपीय संघ के सदस्य देश — और इस प्रकार स्वीडन, डेनमार्क और फिनलैंड — तथा यूनाइटेड किंगडम और विभिन्न G20 राज्य शामिल हैं।",
+    "es": "El Consejo Federal de Suiza aprobó el 25 de noviembre de 2026 57 Estados y territorios socios para el intercambio automático de información sobre criptoactivos con arreglo al marco de la OCDE Crypto-Asset Reporting Framework (CARF). El intercambio está previsto que comience en 2028, y solo con los Estados socios que deseen participar y que cumplan la norma de la OCDE, incluidos sus requisitos de confidencialidad y seguridad de los datos. El grupo aprobado incluye a todos los Estados miembros de la UE —y por tanto a Suecia, Dinamarca y Finlandia— así como al Reino Unido y a diversos Estados del G20.",
+    "fr": "Le Conseil fédéral suisse a approuvé le 25 novembre 2026 57 États et territoires partenaires pour l’échange automatique de renseignements sur les cryptoactifs selon le cadre de l’OCDE Crypto-Asset Reporting Framework (CARF). L’échange doit commencer en 2028, et uniquement avec les États partenaires qui souhaitent y prendre part et qui respectent la norme de l’OCDE, y compris ses exigences de confidentialité et de sécurité des données. Le groupe approuvé comprend tous les États membres de l’UE — et donc la Suède, le Danemark et la Finlande — ainsi que le Royaume-Uni et divers États du G20.",
+    "ar": "وافق المجلس الاتحادي السويسري في 25 نوفمبر 2026 على 57 دولة وإقليماً شريكاً للتبادل التلقائي لمعلومات الأصول المشفرة بموجب إطار منظمة التعاون والتنمية الاقتصادية للإبلاغ عن الأصول المشفرة (CARF). ومن المقرر أن يبدأ التبادل في عام 2028، وفقط مع الدول الشريكة التي ترغب في المشاركة وتستوفي معيار المنظمة، بما في ذلك متطلبات السرية وأمن البيانات. وتشمل المجموعة الموافق عليها جميع الدول الأعضاء في الاتحاد الأوروبي — وبالتالي السويد والدنمارك وفنلندا — بالإضافة إلى المملكة المتحدة ودول مختلفة من مجموعة العشرين.",
+    "bn": "সুইজারল্যান্ডের ফেডারেল কাউন্সিল ২৫ নভেম্বর ২০২৬-এ OECD Crypto-Asset Reporting Framework (CARF)-এর অধীনে ক্রিপ্টো-সম্পদ তথ্যের স্বয়ংক্রিয় বিনিময়ের জন্য ৫৭টি অংশীদার রাষ্ট্র ও অঞ্চল অনুমোদন করেছে। বিনিময় ২০২৮-এ শুরু হওয়ার কথা, এবং শুধু সেই অংশীদার রাষ্ট্রগুলোর সঙ্গে যারা অংশ নিতে চায় এবং OECD মান পূরণ করে, যার মধ্যে গোপনীয়তা ও তথ্য নিরাপত্তার শর্ত অন্তর্ভুক্ত। অনুমোদিত গোষ্ঠীতে ইউরোপীয় ইউনিয়নের সব সদস্যরাষ্ট্র — এবং সেইসঙ্গে সুইডেন, ডেনমার্ক ও ফিনল্যান্ড — পাশাপাশি যুক্তরাজ্য ও বিভিন্ন G20 রাষ্ট্র রয়েছে।",
+    "pt": "O Conselho Federal da Suíça aprovou em 25 de novembro de 2026 57 Estados e territórios parceiros para o intercâmbio automático de informações sobre criptoativos ao abrigo do quadro da OCDE Crypto-Asset Reporting Framework (CARF). O intercâmbio deverá começar em 2028, e apenas com Estados parceiros que queiram participar e que cumpram a norma da OCDE, incluindo os requisitos de confidencialidade e segurança dos dados. O grupo aprovado inclui todos os Estados-membros da UE — e portanto a Suécia, a Dinamarca e a Finlândia — bem como o Reino Unido e vários Estados do G20.",
+    "ru": "Федеральный совет Швейцарии 25 ноября 2026 года одобрил 57 государств-партнёров и территорий для автоматического обмена информацией о криптоактивах по стандарту ОЭСР Crypto-Asset Reporting Framework (CARF). Обмен планируется начать в 2028 году и только с теми партнёрами, которые хотят участвовать и соответствуют стандарту ОЭСР, включая требования о конфиденциальности и безопасности данных. В утверждённую группу входят все государства — члены ЕС, а значит Швеция, Дания и Финляндия, а также Соединённое Королевство и ряд государств G20.",
+    "ur": "سوئٹزرلینڈ کی وفاقی کونسل نے 25 نومبر 2026 کو OECD Crypto-Asset Reporting Framework (CARF) کے تحت کرپٹو اثاثہ جاتی معلومات کے خودکار تبادلے کے لیے 57 شراکت دار ریاستوں اور علاقوں کی منظوری دی۔ تبادلہ 2028 میں شروع ہونے کا منصوبہ ہے، اور صرف ان شراکت دار ریاستوں کے ساتھ جو حصہ لینا چاہتی ہیں اور OECD معیار پر پورا اترتی ہیں، بشمول رازداری اور ڈیٹا سیکیورٹی کی شرائط۔ منظور شدہ گروپ میں یورپی یونین کی تمام رکن ریاستیں — اور اس طرح سویڈن، ڈنمارک اور فن لینڈ — کے ساتھ برطانیہ اور مختلف G20 ریاستیں شامل ہیں۔",
+    "id": "Dewan Federal Swiss pada 25 November 2026 menyetujui 57 negara dan wilayah mitra untuk pertukaran otomatis informasi aset kripto berdasarkan standar OECD Crypto-Asset Reporting Framework (CARF). Pertukaran itu direncanakan mulai pada 2028, dan hanya dengan negara mitra yang ingin ikut serta serta memenuhi standar OECD, termasuk persyaratan kerahasiaan dan keamanan data. Kelompok yang disetujui mencakup semua negara anggota UE — dan dengan demikian Swedia, Denmark, dan Finlandia — serta Britania Raya dan berbagai negara G20.",
+    "de": "Der Schweizer Bundesrat hat am 25. November 2026 57 Partnerstaaten und Territorien für den automatischen Informationsaustausch über Kryptowerte nach dem OECD-Standard Crypto-Asset Reporting Framework (CARF) genehmigt. Der Austausch soll 2028 beginnen, und nur mit Partnerstaaten, die daran teilnehmen wollen und den OECD-Standard erfüllen, einschliesslich der Anforderungen an Vertraulichkeit und Datensicherheit. Zur genehmigten Gruppe gehören alle EU-Mitgliedstaaten — und damit Schweden, Dänemark und Finnland — sowie das Vereinigte Königreich und diverse G20-Staaten.",
+    "ja": "スイス連邦参事会は2026年11月25日、OECDの暗号資産報告枠組み（CARF）に基づく暗号資産情報の自動的情報交換について、57の相手国・地域を承認した。交換は2028年に開始する予定で、参加を希望し、機密性とデータセキュリティの要件を含むOECD基準を満たす相手国とのみ行われる。承認された対象には、すべてのEU加盟国（したがってスウェーデン、デンマーク、フィンランド）のほか、英国および複数のG20諸国が含まれる。",
+    "sw": "Baraza la Shirikisho la Uswisi tarehe 25 Novemba 2026 liliidhinisha nchi na maeneo washirika 57 kwa ubadilishanaji otomatiki wa taarifa za mali za crypto chini ya kiwango cha OECD cha Crypto-Asset Reporting Framework (CARF). Ubadilishanaji umepangwa kuanza mwaka 2028, na tu na nchi washirika zinazotaka kushiriki na zinazokidhi kiwango cha OECD, ikiwemo mahitaji ya usiri na usalama wa data. Kundi lililoidhinishwa linajumuisha nchi zote wanachama wa EU — na hivyo Uswidi, Denmark na Finland — pamoja na Uingereza na nchi mbalimbali za G20.",
+    "mr": "स्वित्झर्लंडच्या फेडरल परिषदेने 25 नोव्हेंबर 2026 रोजी OECD Crypto-Asset Reporting Framework (CARF) अंतर्गत क्रिप्टो-मालमत्ता माहितीच्या स्वयंचलित देवाणघेवाणीसाठी 57 भागीदार राज्ये आणि प्रदेशांना मंजुरी दिली. देवाणघेवाण 2028 मध्ये सुरू होणार आहे, आणि केवळ त्या भागीदार राज्यांसोबत ज्या सहभागी होऊ इच्छितात आणि OECD मानक पूर्ण करतात, ज्यात गोपनीयता व डेटा सुरक्षेच्या अटींचा समावेश आहे. मंजूर गटात युरोपीय संघाच्या सर्व सदस्य राज्यांचा — आणि त्यामुळे स्वीडन, डेन्मार्क व फिनलंडचा — तसेच युनायटेड किंगडम व विविध G20 राज्यांचा समावेश आहे.",
+    "fa": "شورای فدرال سوئیس در ۲۵ نوامبر ۲۰۲۶ تعداد ۵۷ دولت و قلمرو شریک را برای تبادل خودکار اطلاعات دارایی‌های رمزارزی بر اساس استاندارد OECD با عنوان Crypto-Asset Reporting Framework (CARF) تصویب کرد. قرار است این تبادل از سال ۲۰۲۸ آغاز شود و فقط با دولت‌های شریکی انجام شود که مایل به مشارکت‌اند و استاندارد OECD، از جمله الزامات محرمانگی و امنیت داده، را برآورده می‌کنند. گروه تصویب‌شده شامل همه کشورهای عضو اتحادیه اروپا — و در نتیجه سوئد، دانمارک و فنلاند — و نیز بریتانیا و چند کشور گروه ۲۰ است.",
+    "uk": "Федеральна рада Швейцарії 25 листопада 2026 року схвалила 57 держав-партнерів і територій для автоматичного обміну інформацією про криптоактиви за стандартом ОЕСР Crypto-Asset Reporting Framework (CARF). Обмін планується розпочати у 2028 році і лише з тими партнерами, які хочуть брати участь і відповідають стандарту ОЕСР, зокрема вимогам щодо конфіденційності та безпеки даних. До затвердженої групи входять усі держави-члени ЄС — а отже Швеція, Данія та Фінляндія — а також Сполучене Королівство і низка держав G20.",
+    "tr": "İsviçre Federal Konseyi, 25 Kasım 2026’da OECD’nin Crypto-Asset Reporting Framework (CARF) standardı kapsamında kripto varlık bilgilerinin otomatik değişimi için 57 ortak devlet ve bölgeyi onayladı. Değişimin 2028’de başlaması planlanıyor ve yalnızca katılmak isteyen ve gizlilik ile veri güvenliği şartları dahil OECD standardını sağlayan ortak devletlerle yapılacak. Onaylanan grup, tüm AB üye devletlerini — dolayısıyla İsveç, Danimarka ve Finlandiya’yı — ayrıca Birleşik Krallık’ı ve çeşitli G20 devletlerini kapsıyor.",
+    "se": "Šveica lihttoráđđi dohkkehii 25. skábmamánu 2026 57 ovttasbargoriikka ja territoria automatiseret diehtoeaihit kryptoopmodagaid birra OECD-standárdda Crypto-Asset Reporting Framework (CARF) mielde. Eaihit galgá álggahuvvot 2028:s, ja dušše daid ovttasbargoriikkaiguin mat háliidit oassálastit ja mat deavdet OECD-standárdda, earret eará gáibádusaid confidensialitehta ja diehtosihkarvuođa birra. Dohkkehusjoavku sisttisdoallá buot EU-miellahttoriikkain — ja danin Ruoŧa, Dánmárkku ja Suoma — ja maid Stuorrabrittania ja iešguđet G20-riikkain."
+   },
+   "summary_i18n_review": "pending"
   },
   {
    "id": "04f124096a51",
@@ -142,8 +203,9 @@
     "\\bkrypto(?!graf)\\w*"
    ],
    "paywall": false,
-   "status": "pending",
-   "summary": null
+   "status": "rejected",
+   "summary": null,
+   "reject_reason": "KVG template.; researcher 29.11; editor 2026-11-29"
   },
   {
    "id": "db86b6d4da41",
@@ -168,8 +230,9 @@
     "\\bkryptovaluta\\w*"
    ],
    "paywall": false,
-   "status": "pending",
-   "summary": null
+   "status": "rejected",
+   "summary": null,
+   "reject_reason": "Betting and price talk.; researcher 29.11; editor 2026-11-29"
   },
   {
    "id": "6396dc2979d0",
@@ -194,8 +257,9 @@
     "\\bkrypto(?!graf)\\w*"
    ],
    "paywall": true,
-   "status": "pending",
-   "summary": null
+   "status": "rejected",
+   "summary": null,
+   "reject_reason": "Entertainment, a review of a TV series.; researcher 29.11; editor 2026-11-29"
   },
   {
    "id": "df93c7ce365a",
