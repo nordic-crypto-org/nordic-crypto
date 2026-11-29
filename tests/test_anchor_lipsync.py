@@ -13,6 +13,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "newsletter"))
 import anchor_lipsync
+import anchor_talkinghead
 
 
 def _content(issue):
@@ -91,6 +92,41 @@ class AnchorLipsync(unittest.TestCase):
         for rel, digest in anchor_lipsync.WEIGHTS.items():
             self.assertIn(digest, yml)
             self.assertIn(rel, yml)
+
+
+class Issue009FullHead(unittest.TestCase):
+    def test_issue_009_is_a_full_head_portrait_not_a_mouth_patch(self):
+        content = _content("009")
+        self.assertEqual(content.NUMBER, "9")
+        self.assertEqual(content.ANCHOR_METHOD, "talkinghead")
+        self.assertEqual(content.ON_CAMERA, ("anchor", "tonight", "story", "end"))
+        self.assertEqual(content.VO["open_a"], "Good morning, I'm Anders Fjell, and this is Nordic Crypto.")
+        self.assertEqual(content.VO["signoff"], "I'm Anders Fjell. See you next week.")
+        self.assertEqual(content.SIGNOFF_CARD, "The Nordic Crypto team")
+        spoken = " ".join(content.VO.values()) + " ".join(s["head"] for s in content.STORIES.values())
+        low = spoken.lower()
+        self.assertNotIn("artificial intelligence", low)
+        self.assertNotIn("made with", low)
+        self.assertNotIn("kaupr", low)
+        with open(os.path.join(ROOT, "newsletter", "issues", "009-video", "render.py"), encoding="utf-8") as fh:
+            src = fh.read()
+        self.assertIn("anchor_talkinghead.Plate", src)
+        self.assertNotIn("anchor_lipsync", src)
+        self.assertNotIn("anchor_still", src)
+
+    def test_a_frozen_face_or_a_mouth_patch_fails(self):
+        with self.assertRaises(SystemExit):
+            anchor_talkinghead.assert_full_head(0.0, 0.0, 0.0, "still")
+        with self.assertRaises(SystemExit):
+            anchor_talkinghead.assert_full_head(6.0, 0.05, 0.1, "mouth-only")
+        anchor_talkinghead.assert_full_head(4.0, 1.2, 0.2)
+
+    def test_workflow_keeps_wav2lip_for_older_issues_and_talkinghead_for_009(self):
+        with open(os.path.join(ROOT, ".github", "workflows", "newsreel-render.yml"), encoding="utf-8") as fh:
+            yml = fh.read()
+        self.assertIn("newsletter/anchor_talkinghead.py", yml)
+        self.assertIn("method == 'talkinghead'", yml)
+        self.assertIn("newsletter/anchor_lipsync.py", yml)
 
 
 if __name__ == "__main__":
