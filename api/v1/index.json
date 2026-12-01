@@ -1,7 +1,7 @@
 {
  "api_version": "1",
  "name": "Nordic Crypto",
- "generated_at": "2026-12-01T07:21:36+00:00",
+ "generated_at": "2026-12-01T10:13:00+00:00",
  "preview": false,
  "title": "Nordic Crypto data API",
  "sign_off": "The Nordic Crypto team",
@@ -29,9 +29,9 @@
   "not_investment_advice": true
  },
  "counts": {
-  "news": 164,
+  "news": 165,
   "news_by_country": {
-   "NO": 76,
+   "NO": 77,
    "SE": 69,
    "DK": 10,
    "FI": 6,
@@ -40,23 +40,23 @@
    "EU": 1
   },
   "newsletters": 8,
-  "events": 26,
-  "events_upcoming": 9,
+  "events": 35,
+  "events_upcoming": 11,
   "events_ongoing": 0,
-  "events_past": 17,
-  "events_previous": 82,
-  "talks": 195,
-  "sources": 1042,
+  "events_past": 24,
+  "events_previous": 91,
+  "talks": 197,
+  "sources": 1043,
   "academia": {
-   "courses": 7,
-   "groups": 3,
+   "courses": 9,
+   "groups": 4,
    "publications": 408,
-   "research": 3
+   "research": 31
   },
   "books": 25,
   "podcasts": 43,
   "developers": 0,
-  "org_entities": 527,
+  "org_entities": 530,
   "org_relations": 15,
   "profiles": 20,
   "images": 64,
@@ -151,8 +151,8 @@
    "url_custom_domain": "https://nordiccrypto.no/api/v1/events.json",
    "summary": "Public events, soonest start first, including past events.",
    "schema": "EventList",
-   "example_url": "https://nordiccrypto.no/api/v1/events/ccc2eea6b213.json",
-   "example_url_custom_domain": "https://nordiccrypto.no/api/v1/events/ccc2eea6b213.json",
+   "example_url": "https://nordiccrypto.no/api/v1/events/4a60aa9b39c4.json",
+   "example_url_custom_domain": "https://nordiccrypto.no/api/v1/events/4a60aa9b39c4.json",
    "item_path": "/api/v1/events/{id}.json",
    "item_url_template": "https://nordiccrypto.no/api/v1/events/{id}.json"
   },
@@ -211,8 +211,8 @@
    "url_custom_domain": "https://nordiccrypto.no/api/v1/talks.json",
    "summary": "Public talks on bitcoin, cryptocurrencies and blockchain in the Nordic countries, newest first. A player is embedded on the site only when embed is true (YouTube via youtube-nocookie.com, or the Vimeo player). Unknown fields are null. description is ours; title and the other details come from the platform.",
    "schema": "TalkList",
-   "example_url": "https://nordiccrypto.no/api/v1/talks/yt-bcvGE7qaGo4.json",
-   "example_url_custom_domain": "https://nordiccrypto.no/api/v1/talks/yt-bcvGE7qaGo4.json",
+   "example_url": "https://nordiccrypto.no/api/v1/talks/yt-QUvnQCjRfe8.json",
+   "example_url_custom_domain": "https://nordiccrypto.no/api/v1/talks/yt-QUvnQCjRfe8.json",
    "item_path": "/api/v1/talks/{id}.json",
    "item_url_template": "https://nordiccrypto.no/api/v1/talks/{id}.json"
   },
@@ -289,8 +289,8 @@
    "url_custom_domain": "https://nordiccrypto.no/api/v1/academia/{id}.json",
    "summary": "One academia row. The id is in academia.json.",
    "schema": "AcademiaItem",
-   "example_url": "https://nordiccrypto.no/api/v1/academia/NO-TTM4195.json",
-   "example_url_custom_domain": "https://nordiccrypto.no/api/v1/academia/NO-TTM4195.json"
+   "example_url": "https://nordiccrypto.no/api/v1/academia/FI-CS-AJ0100.json",
+   "example_url_custom_domain": "https://nordiccrypto.no/api/v1/academia/FI-CS-AJ0100.json"
   },
   {
    "id": "api-v1-books",
