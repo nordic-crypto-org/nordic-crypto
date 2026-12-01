@@ -2037,6 +2037,190 @@
     }
    ],
    "taper": "full"
+  },
+  {
+   "retrieved_at": "2026-12-01T12:00:00+00:00",
+   "included": 2,
+   "by_country": {
+    "NO": 26,
+    "SE": 18,
+    "DK": 8,
+    "FI": 12,
+    "IS": 3,
+    "FO": 0,
+    "GL": 0,
+    "AX": 0
+   },
+   "by_year": {
+    "2013": 2,
+    "2014": 5,
+    "2017": 6,
+    "2018": 10,
+    "2022": 2,
+    "2023": 5,
+    "2025": 8,
+    "2026": 14,
+    "2016": 4,
+    "2019": 3,
+    "2024": 2,
+    "2015": 3,
+    "2020": 2,
+    "2012": 1
+   },
+   "by_country_year": {
+    "NO": {
+     "2022": 2,
+     "2023": 3,
+     "2016": 2,
+     "2017": 2,
+     "2026": 6,
+     "2025": 4,
+     "2015": 2,
+     "2019": 1,
+     "2014": 1,
+     "2020": 1,
+     "2018": 2
+    },
+    "SE": {
+     "2017": 2,
+     "2014": 3,
+     "2015": 1,
+     "2026": 4,
+     "2018": 2,
+     "2023": 1,
+     "2016": 1,
+     "2024": 1,
+     "2025": 2,
+     "2013": 1
+    },
+    "DK": {
+     "2013": 1,
+     "2018": 2,
+     "2023": 1,
+     "2024": 1,
+     "2019": 1,
+     "2026": 1,
+     "2025": 1
+    },
+    "FI": {
+     "2014": 1,
+     "2025": 1,
+     "2026": 3,
+     "2016": 1,
+     "2019": 1,
+     "2018": 2,
+     "2020": 1,
+     "2012": 1,
+     "2017": 1
+    },
+    "IS": {
+     "2018": 2,
+     "2017": 1
+    },
+    "FO": {},
+    "GL": {},
+    "AX": {}
+   },
+   "years_with_events": [
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "note": "Two past events were stored. Mining & proof of work on Monday 14 September 2026, 12:00–16:00, in Vesaas at Litteraturhuset, Wergelandsveien 29, 0167 Oslo, arranged by Bitcoinpolitisk institutt Noreg. The venue page states the day, the clock and the room. The Forren and Rolland recording is linked. A phone number and an email in the footer were not stored. Bitcoin meetup hos Lau's #13 on 21 November 2026 was read on the Club Orange page and not stored. The previous-events check still reads the clock as 7 October 2026, so a 21 November event is not in the previous merge. A figure of 4 going was not a count. Verður Bitcoin fyrirmynd rafrænna þjóðargjaldmiðla? on Thursday 9 February 2017 at 11:00 in Sölvhóll, on the first floor of Seðlabanki Íslands at Kalkofnsveg in Reykjavík. The bank's page states the day and the start. It does not state an end, so the row has no end. The street number in the footer was not used. A phone number, an email and a kennitala were not stored. No calendar event that ended after 27 November 2026 was copied into this archive. ICDS 2026 ended at 16:00 that day and is already on the calendar. No public recording of it was found. The CBS Bitcoin launch on 27 April 2026 was not stored: the posts do not call it a seminar, meetup or conference, and they do not agree on the room or on which member of parliament spoke. 70+ was not a count. The Minc page for 10 November 2017 shows 0:00–0:00 and does not name a seminar, meetup or conference, so it was not stored. A phone number and an email on that page were not stored. The NordiCrypt meetup page does not state a city or a clock. Faroe Islands, Greenland and Åland were not a fresh results page this run. The counts below are the whole archive. Two events were added. Taper level unchanged: full.",
+   "queries": [
+    "https://www.litteraturhuset.no/nb/arrangement/mining-and-proof-of-work",
+    "https://bpinorge.no/blog/se-seminaret-om-bitcoin-utvinning-direkte/",
+    "https://public.cluborange.org/event/6ae73be8054df92c9c8f12f0",
+    "https://sedlabanki.is/frettir-og-utgefid-efni/grein/2017-02-09-Verdur-Bitcoin-fyrirmynd-rafraenna-thjodargjaldmidla",
+    "https://www.minc.se/events/blockchain-icos-and-bitcoins-what-are-they-and-why-should-we-care",
+    "https://direc.dk/cybersecurity-and-blockchains-ws8/",
+    "https://ife.no/en/event/international-conference-on-digital-sovereignty-icds-2026/",
+    "Faroe Islands, Greenland and Åland: not a fresh results page this run"
+   ],
+   "sources_used": [
+    "Litteraturhuset",
+    "Seðlabanki Íslands"
+   ],
+   "rejected": [
+    {
+     "host": "internationalconferencealerts.com",
+     "reason": "Predatory conference listing. Not a source."
+    },
+    {
+     "host": "waset.org",
+     "reason": "Predatory conference listing. Not a source."
+    },
+    {
+     "host": "conferenceindex.org",
+     "reason": "Predatory conference listing. Not a source."
+    },
+    {
+     "host": "conferencealert.com",
+     "reason": "Predatory conference listing. A Copenhagen cryptography listing on this host was not opened and not included."
+    }
+   ],
+   "skipped": [
+    {
+     "name": "Bitcoin meetup hos Lau's #13, 21 November 2026",
+     "reason": "Club Orange states Saturday 21 November 2026, 16:00–20:00, at Lau's, Falkoner Alle 24a, Frederiksberg, organised by Serenity. Not stored: the previous-events check still reads the clock as 7 October 2026, so this event is not in the previous merge. A figure of 4 going was not a count."
+    },
+    {
+     "name": "3rd International Conference on Digital Sovereignty (ICDS) 2026",
+     "reason": "Already on the calendar. It ended at 16:00 on 27 November 2026. No public recording was found. The conference is about digital sovereignty."
+    },
+    {
+     "name": "Hva skjer på IFE i november?",
+     "reason": "A pending monthly overview. The text is about hazardous waste and electrical engineering, not bitcoin or blockchain. Not on the public calendar."
+    },
+    {
+     "name": "Stockholm Genuine Singles Only: Online Speed Dating Night",
+     "reason": "A pending dating listing. Not a bitcoin, crypto or blockchain event, and not on the public calendar."
+    },
+    {
+     "name": "Kaka må bli større and Bitcoin-mining i Norge",
+     "reason": "The watch pages still said Premiere on 4 December and 11 December 2026. They were not public yet."
+    },
+    {
+     "name": "Rahan arvosta häviää 7% vuodessa, Thomas Brand at BTCHEL",
+     "reason": "Bunkkeri says the live episode was recorded in front of an audience in Helsinki at the BTCHEL conference. The page describes the end of the gold window and fiat money. It was not kept as a bitcoin talk."
+    },
+    {
+     "name": "Kaupr interviews, 26 and 29 November 2026",
+     "reason": "Sit-down interviews. One page says it is part of a review on 30 June and does not state the year or the city."
+    },
+    {
+     "name": "CBS Bitcoin launch, 27 April 2026",
+     "reason": "The organiser's posts do not call it a seminar, meetup or conference. The announcement names room SPs_07 and Steffen W. Frølund. The later post names Coloplast Auditorium and Mads Strange. 70+ was not stored."
+    },
+    {
+     "name": "Blockchain, ICOs and bitcoins, Minc, 10 November 2017",
+     "reason": "The page states the day and Anckargripsgatan 3 in Malmö. The clock is 0:00–0:00. The page does not call it a seminar, meetup or conference. The talk is already in the archive. The video page does not state the day. A phone number and an email were not stored."
+    },
+    {
+     "name": "NordiCrypt Meetup, 23 March 2023",
+     "reason": "The DIREC page names DTU and does not state a city or a clock, or that the meetup was about bitcoin rather than cryptography. A phone number and an email were not stored."
+    },
+    {
+     "name": "Datasentre: Hvem bestemmer og hva er viktig?, 26 November 2026",
+     "reason": "Polyteknisk Forening's meeting is about data centres. It is not a bitcoin, crypto or blockchain event."
+    },
+    {
+     "name": "Footer addresses, phone numbers and a kennitala",
+     "reason": "The Central Bank street number is in the footer, not in the seminar sentence. Emails, phone numbers and the kennitala were not stored."
+    }
+   ],
+   "taper": "full"
   }
  ]
 }
