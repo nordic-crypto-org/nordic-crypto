@@ -17,7 +17,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,13 +35,25 @@ jobs:
         id: anchor
         working-directory: newsletter/issues/${{ steps.pick.outputs.id }}-video
         run: |
-          python3 -c 'import content, os; need = "true" if getattr(content, "ANCHOR_IMG", None) else "false"; open(os.environ["GITHUB_OUTPUT"], "a").write("need=%s\n" % need); print("Anders Fjell anchor:", need)'
+          python3 -c 'import content, os; need = "true" if getattr(content, "ANCHOR_IMG", None) else "false"; method = getattr(content, "ANCHOR_METHOD", "wav2lip"); open(os.environ["GITHUB_OUTPUT"], "a").write("need=%s\nmethod=%s\n" % (need, method)); print("Anders Fjell anchor:", need, method)'
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           python3 -m pip install -q -r newsletter/issues/${{ steps.pick.outputs.id }}-video/requirements.txt
-      - name: Wav2Lip (lip-sync the anchor to the TTS voice)
-        if: steps.anchor.outputs.need == 'true'
+      - name: Full-head portrait (SadTalker, not a mouth patch)
+        if: steps.anchor.outputs.need == 'true' && steps.anchor.outputs.method == 'talkinghead'
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python3 -m pip install -q face-alignment facexlib imageio imageio-ffmpeg librosa resampy pydub scipy kornia yacs pyyaml joblib scikit-image safetensors tqdm opencv-python-headless
+          git clone --depth 1 https://github.com/OpenTalker/SadTalker.git "$RUNNER_TEMP/sadtalker"
+          mkdir -p "$RUNNER_TEMP/sadtalker/checkpoints"
+          cd "$RUNNER_TEMP/sadtalker/checkpoints"
+          curl -fL --retry 3 -o mapping_00109-model.pth.tar https://github.com/OpenTalker/SadTalker/releases/download/v0.0.2-rc/mapping_00109-model.pth.tar
+          curl -fL --retry 3 -o SadTalker_V0.0.2_256.safetensors https://github.com/OpenTalker/SadTalker/releases/download/v0.0.2-rc/SadTalker_V0.0.2_256.safetensors
+          echo "SADTALKER=$RUNNER_TEMP/sadtalker" >> "$GITHUB_ENV"
+      - name: "Wav2Lip (older issues: lip-sync the anchor to the TTS voice)"
+        if: steps.anchor.outputs.need == 'true' && steps.anchor.outputs.method != 'talkinghead'
         run: |
           set -euo pipefail
           python3 -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu
@@ -63,14 +75,18 @@ jobs:
           set -euo pipefail
           mkdir -p build
           python3 tts.py
-          if [ "${{ steps.anchor.outputs.need }}" = "true" ]; then
+          if [ "${{ steps.anchor.outputs.need }}" = "true" ] && [ "${{ steps.anchor.outputs.method }}" = "talkinghead" ]; then
+            python3 "$GITHUB_WORKSPACE/newsletter/anchor_talkinghead.py"  # full head; fails if the face does not move
+          elif [ "${{ steps.anchor.outputs.need }}" = "true" ]; then
             python3 "$GITHUB_WORKSPACE/newsletter/anchor_lipsync.py"  # fails if the mouth does not move
           fi
           python3 timeline.py
           python3 audio.py --style news --timeline build/timeline.json --mix build/mix.wav
           python3 -c "import json; print('\n'.join(s['name'] for s in json.load(open('build/timeline.json'))['segs']))" \
             | xargs -P "$(nproc)" -I{} python3 render.py {}
-          if [ "${{ steps.anchor.outputs.need }}" = "true" ]; then
+          if [ "${{ steps.anchor.outputs.need }}" = "true" ] && [ "${{ steps.anchor.outputs.method }}" = "talkinghead" ]; then
+            python3 "$GITHUB_WORKSPACE/newsletter/anchor_talkinghead.py" --check-rendered
+          elif [ "${{ steps.anchor.outputs.need }}" = "true" ]; then
             python3 "$GITHUB_WORKSPACE/newsletter/anchor_lipsync.py" --check-rendered
           fi
           bash concat.sh build/timeline.json build build/mix.wav "build/nordic-crypto-${{ steps.pick.outputs.num }}-newsreel.mp4"
