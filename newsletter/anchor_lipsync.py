@@ -1,5 +1,11 @@
 """Lip-sync Anders Fjell to the TTS voice. One step for every issue.
 
+The shipped picture is a living head, not a mouth pasted onto a frozen photo.
+Each frame moves the person a little (a slow sway, a nod, a breath), blinks on
+a fixed cycle, and feathers the Wav2Lip mouth into the lower face so there is
+no hard rectangle. The studio behind him stays still, which is what the mouth
+check compares against.
+
 Run from the issue directory, after tts.py and before timeline.py:
 
     WAV2LIP=/path/to/Wav2Lip python3 /path/to/newsletter/anchor_lipsync.py
@@ -19,7 +25,7 @@ measures the same mouth on the rendered segment (build/v_<seg>.mp4), after
 overlays, and exits non-zero if that mouth is still. Issues with no
 ANCHOR_IMG are not Anders cuts; both commands exit 0.
 """
-import glob, hashlib, json, os, subprocess, sys
+import glob, hashlib, json, math, os, subprocess, sys
 
 LEAD = 0.20  # must match the issue timeline LEAD
 FPS, W, H = 25, 1920, 1080
@@ -155,6 +161,124 @@ def _crop(frame, box):
     return frame[y1:y2, x1:x2].copy()
 
 
+def _person_mask(plate, face):
+    """Soft matte of the head and torso. The studio outside it does not move."""
+    import cv2
+    import numpy as np
+    h, w = plate.shape[:2]
+    x1, y1, x2, y2 = face
+    cx = (x1 + x2) / 2.0
+    fw, fh = x2 - x1, y2 - y1
+    mask = np.zeros((h, w), np.float32)
+    cv2.ellipse(mask, (int(cx), int(y1 + fh * 0.48)), (int(fw * 0.78), int(fh * 0.62)), 0, 0, 360, 1, -1)
+    torso_top = int(y2 - fh * 0.18)
+    cv2.ellipse(
+        mask,
+        (int(cx), int((torso_top + h) / 2)),
+        (int(fw * 1.35), int((h - torso_top) * 0.62)),
+        0, 0, 360, 1, -1,
+    )
+    return cv2.GaussianBlur(mask, (0, 0), 22)
+
+
+def _find_eyes(plate, face):
+    """Eye boxes as a proportion of the detected face. OpenCV 5's headless build has no Haar cascade."""
+    x1, y1, x2, y2 = face
+    fw, fh = x2 - x1, y2 - y1
+    ew, eh = int(fw * 0.20), int(fh * 0.10)
+    ey = y1 + int(fh * 0.34)
+    return [(x1 + int(fw * 0.18), ey, ew, eh), (x1 + int(fw * 0.62), ey, ew, eh)]
+
+
+def _blink_amount(i, fps=FPS):
+    """A full blink about every 4.2s, five frames, starting just after the lead."""
+    cycle = int(4.2 * fps)
+    pos = i % cycle
+    start = int(0.85 * fps)
+    shape = (0.2, 0.65, 1.0, 0.55, 0.12)
+    if start <= pos < start + len(shape):
+        return shape[pos - start]
+    return 0.0
+
+
+def _apply_blink(frame, eyes, amount):
+    """Lower a soft lid over each eye. The lid colour is the skin just above the eye."""
+    import cv2
+    import numpy as np
+    if amount < 0.04:
+        return frame
+    out = frame
+    for ex, ey, ew, eh in eyes:
+        cover = max(1, int(eh * (0.25 + 0.70 * amount)))
+        y0 = max(0, ey - 3)
+        skin = out[y0:ey, ex:ex + ew]
+        if skin.size == 0:
+            skin = out[ey:ey + 2, ex:ex + ew]
+        tone = skin.reshape(-1, 3).mean(axis=0)
+        lid = np.zeros((cover, ew), np.float32)
+        for row in range(cover):
+            # A lid that is fuller in the middle of the eye and thin at the corners.
+            span = 0.55 + 0.45 * math.sin(math.pi * row / max(1, cover - 1))
+            cv2.ellipse(lid, (ew // 2, 0), (max(1, int(ew * 0.50 * span)), max(1, row + 1)), 0, 0, 180, span, -1)
+        lid = cv2.GaussianBlur(lid, (0, 0), 1.6)
+        region = out[ey:ey + cover, ex:ex + ew].astype(np.float32)
+        a = (lid * amount)[..., None]
+        painted = region * (1 - a) + tone * a
+        out[ey:ey + cover, ex:ex + ew] = np.clip(painted, 0, 255).astype(np.uint8)
+    return out
+
+
+def _living_frame(plate, mask, i, eyes):
+    """The still, with a blink, then a small sway, a nod and a breath. The studio stays put."""
+    import cv2
+    import numpy as np
+    t = i / FPS
+    blinked = _apply_blink(plate.copy(), eyes, _blink_amount(i))
+    dx = 3.2 * math.sin(2 * math.pi * t / 5.6)
+    dy = 1.8 * math.sin(2 * math.pi * t / 4.1 + 0.4)
+    ang = 0.45 * math.sin(2 * math.pi * t / 7.2)
+    scale = 1.0 + 0.006 * math.sin(2 * math.pi * t / 3.3)
+    h, w = plate.shape[:2]
+    cx, cy = w / 2.0, h * 0.40
+    M = cv2.getRotationMatrix2D((cx, cy), ang, scale)
+    M[0, 2] += dx
+    M[1, 2] += dy
+    moved = cv2.warpAffine(blinked, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    moved_m = cv2.warpAffine(mask, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+    m3 = moved_m[..., None]
+    mixed = moved.astype(np.float32) * m3 + plate.astype(np.float32) * (1.0 - m3)
+    return np.clip(mixed, 0, 255).astype(np.uint8)
+
+
+def _feather_mouth(base, generated, box):
+    """Blend the generated lower face on a soft oval. Eyes and the box edge stay the plate's."""
+    import cv2
+    import numpy as np
+    x1, y1, x2, y2 = box
+    fw, fh = x2 - x1, y2 - y1
+    if fw < 8 or fh < 8:
+        return base
+    face = cv2.resize(generated, (fw, fh), interpolation=cv2.INTER_CUBIC)
+    src = base[y1:y2, x1:x2]
+    mask = np.zeros((fh, fw), np.float32)
+    cv2.ellipse(mask, (fw // 2, int(fh * 0.74)), (max(1, int(fw * 0.46)), max(1, int(fh * 0.30))), 0, 0, 360, 1, -1)
+    cut = int(fh * 0.50)
+    fade = max(1, min(int(fh * 0.12), fh - cut))
+    mask[:cut, :] = 0
+    ramp = np.linspace(0, 1, fade, dtype=np.float32)[:, None]
+    mask[cut:cut + fade, :] *= ramp
+    mask = cv2.GaussianBlur(mask, (0, 0), max(3.0, fw * 0.04))
+    w = mask[..., None]
+    g = face.astype(np.float32)
+    s = src.astype(np.float32)
+    weight = float(w.sum()) + 1e-6
+    shift = (s * w).sum(axis=(0, 1)) / weight - (g * w).sum(axis=(0, 1)) / weight
+    g = np.clip(g + shift * 0.72, 0, 255)
+    blended = g * w + s * (1.0 - w)
+    base[y1:y2, x1:x2] = np.clip(blended, 0, 255).astype(np.uint8)
+    return base
+
+
 def sync(content, only=()):
     import cv2
     import librosa
@@ -229,20 +353,26 @@ def sync(content, only=()):
              "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "16", "-preset", "medium",
              "-pix_fmt", "yuv420p", mp4], stdin=subprocess.PIPE)
         mouths, stills = [], []
+        person = _person_mask(plate, face)
+        eyes = _find_eyes(plate, face)
+        print(f"anchor face {face} eyes {eyes}", flush=True)
         try:
+            fi = 0
             for _ in range(round(LEAD * FPS)):
-                ff.stdin.write(plate.tobytes())
+                ff.stdin.write(_living_frame(plate, person, fi, eyes).tobytes())
+                fi += 1
             with torch.no_grad():
                 for i in range(0, n, batch):
                     m = torch.from_numpy(np.stack(chunks[i:i + batch])[:, None].astype(np.float32))
                     img_b = torch.from_numpy(np.repeat(fin, len(m), 0)).permute(0, 3, 1, 2)
                     out = (model(m, img_b).permute(0, 2, 3, 1).numpy() * 255.0).astype(np.uint8)
                     for o in out:
-                        f = plate.copy()
-                        f[y1:y2, x1:x2] = cv2.resize(o, (x2 - x1, y2 - y1))
+                        f = _living_frame(plate, person, fi, eyes)
+                        _feather_mouth(f, o, face)
                         ff.stdin.write(f.tobytes())
                         mouths.append(_crop(f, mouth))
                         stills.append(_crop(f, still))
+                        fi += 1
             ff.stdin.close()
             rc = ff.wait()
             if rc:
