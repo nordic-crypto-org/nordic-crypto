@@ -2,6 +2,31 @@
  "_how_to": "Published newsletter issues, shown on /newsletter/ (newest first) and as /newsletter/<id>/ in every language. Per issue: <id>/issue.html (English HTML) and <id>/issue.<lang>.html for nn, nb, sv, da, fi, is. title and subtitle are English; title_i18n and subtitle_i18n follow the same shape as summary_i18n. Optional <id>/thumbnail.png (video poster), <id>/subs.vtt (English subtitles) and the video: <id>/video.mp4 is NOT committed (see .gitignore); build.py copies it into site/newsletter/<id>/ once (all languages use that copy) and, when the local file is missing, downloads video.url and checks video.sha256. The video stays one shared English file. Optional video_vertical: the 1080x1920 30 fps Instagram Reels cut of the same video, a release asset only (url, sha256), not copied to the site. Source drafts: newsletter/issues/.",
  "issues": [
   {
+   "id": "009",
+   "number": 9,
+   "date": "2026-11-29",
+   "period": [
+    "2026-11-23",
+    "2026-11-29"
+   ],
+   "lang": "en",
+   "title": "Nordic Crypto #9: Visa and NBX plan a stablecoin-enabled Visa Flex Card for 2027",
+   "subtitle": "The Nordic crypto news our editor approved from 23 to 29 November 2026.",
+   "stories": 9,
+   "events": 0,
+   "video": {
+    "file": "video.mp4",
+    "poster": "thumbnail.png",
+    "subs": "subs.vtt",
+    "duration": 374,
+    "width": 1920,
+    "height": 1080,
+    "bytes": 71577246,
+    "sha256": "684b2ae3c8a7eeee28a82fece18f0ebf7b581e6ac17994173c219af2b60f1f28",
+    "url": "https://github.com/nordic-crypto-org/nordic-crypto/releases/download/newsletter-009-newsreel-1/nordic-crypto-9-newsreel.mp4"
+   }
+  },
+  {
    "id": "008",
    "number": 8,
    "date": "2026-11-22",
