@@ -1,7 +1,7 @@
 {
  "api_version": "1",
  "name": "Nordic Crypto",
- "generated_at": "2026-12-06T07:27:54+00:00",
+ "generated_at": "2026-12-06T10:00:38+00:00",
  "preview": false,
  "title": "Nordic Crypto data API",
  "sign_off": "The Nordic Crypto team",
@@ -39,7 +39,7 @@
    "NORDIC": 1,
    "EU": 1
   },
-  "newsletters": 8,
+  "newsletters": 9,
   "events": 36,
   "events_upcoming": 9,
   "events_ongoing": 0,
@@ -138,8 +138,8 @@
    "url_custom_domain": "https://nordiccrypto.no/api/v1/newsletters.json",
    "summary": "Published newsletter issues, newest first. The list omits the HTML body; the issue URL includes text and html.",
    "schema": "NewsletterList",
-   "example_url": "https://nordiccrypto.no/api/v1/newsletters/008.json",
-   "example_url_custom_domain": "https://nordiccrypto.no/api/v1/newsletters/008.json",
+   "example_url": "https://nordiccrypto.no/api/v1/newsletters/009.json",
+   "example_url_custom_domain": "https://nordiccrypto.no/api/v1/newsletters/009.json",
    "item_path": "/api/v1/newsletters/{id}.json",
    "item_url_template": "https://nordiccrypto.no/api/v1/newsletters/{id}.json"
   },
@@ -567,7 +567,7 @@
   },
   {
    "description": "One newsletter issue, with text",
-   "url": "https://nordiccrypto.no/api/v1/newsletters/008.json"
+   "url": "https://nordiccrypto.no/api/v1/newsletters/009.json"
   }
  ]
 }
