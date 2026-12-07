@@ -1,7 +1,7 @@
 {
  "api_version": "1",
  "name": "USD Coin",
- "generated_at": "2026-12-07T07:13:36+00:00",
+ "generated_at": "2026-12-07T07:45:28+00:00",
  "preview": false,
  "kind": "markets",
  "disclaimer": "Market data, not investment advice. Each figure is the value published by the named exchange at fetched_at. Nordic Crypto does not set these prices and does not tell anyone to buy or sell.",
@@ -32,7 +32,7 @@
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-07T07:09:31+00:00",
+   "fetched_at": "2026-12-07T07:42:13+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -41,7 +41,7 @@
    "high": "10.42",
    "low": "10.37",
    "change_pct": null,
-   "exchange_time": "2026-12-07T07:09:11+00:00"
+   "exchange_time": "2026-12-07T07:42:13+00:00"
   },
   {
    "id": "coinmotion:USDC-EUR",
@@ -51,13 +51,13 @@
    "quote": "EUR",
    "last": null,
    "bid": "0.92043",
-   "ask": "0.92752",
+   "ask": "0.92757",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-07T07:09:31+00:00",
+   "fetched_at": "2026-12-07T07:42:13+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -66,7 +66,7 @@
    "high": "0.92800",
    "low": "0.92340",
    "change_pct": null,
-   "exchange_time": "2026-12-07T07:09:11+00:00"
+   "exchange_time": "2026-12-07T07:42:13+00:00"
   },
   {
    "id": "firi:USDC-NOK",
@@ -82,7 +82,7 @@
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-12-07T07:09:28+00:00",
+   "fetched_at": "2026-12-07T07:42:10+00:00",
    "source_url": "https://api.firi.com/v2/markets/USDCNOK",
    "volume_base": "520.11",
    "volume_quote": null,
@@ -106,7 +106,7 @@
     "name": "Norwegian Block Exchange",
     "country": "NO"
    },
-   "fetched_at": "2026-12-07T07:09:29+00:00",
+   "fetched_at": "2026-12-07T07:42:11+00:00",
    "source_url": "https://api.nbx.com/tickers",
    "volume_base": null,
    "volume_quote": null,
@@ -130,7 +130,7 @@
     "name": "Norwegian Block Exchange",
     "country": "NO"
    },
-   "fetched_at": "2026-12-07T07:09:29+00:00",
+   "fetched_at": "2026-12-07T07:42:11+00:00",
    "source_url": "https://api.nbx.com/tickers",
    "volume_base": null,
    "volume_quote": null,
@@ -148,8 +148,8 @@
    "name": "USD Coin",
    "quote": "NOK",
    "currency": "NOK",
-   "updated_at": "2026-12-07T07:09:29+00:00",
-   "oldest_fetched_at": "2026-12-07T07:09:28+00:00",
+   "updated_at": "2026-12-07T07:42:11+00:00",
+   "oldest_fetched_at": "2026-12-07T07:42:10+00:00",
    "exchange_count": 2,
    "method": "mean_last",
    "method_note": "Arithmetic mean of last prices from exchanges that published a last for this pair. Exchanges without a last stay in contributors and are left out of last, min and max. Not weighted by volume. mid is the mean of bid/ask midpoints and is not mixed into last.",
@@ -197,7 +197,7 @@
      "volume_quote": null,
      "volume_base_24h": null,
      "volume_quote_24h": null,
-     "fetched_at": "2026-12-07T07:09:28+00:00",
+     "fetched_at": "2026-12-07T07:42:10+00:00",
      "source_url": "https://api.firi.com/v2/markets/USDCNOK",
      "included_in_price": true
     },
@@ -215,7 +215,7 @@
      "volume_quote": null,
      "volume_base_24h": "30593.296300",
      "volume_quote_24h": "299190.13",
-     "fetched_at": "2026-12-07T07:09:29+00:00",
+     "fetched_at": "2026-12-07T07:42:11+00:00",
      "source_url": "https://api.nbx.com/tickers",
      "included_in_price": true
     }
@@ -241,8 +241,8 @@
    "name": "USD Coin",
    "quote": "SEK",
    "currency": "SEK",
-   "updated_at": "2026-12-07T07:09:31+00:00",
-   "oldest_fetched_at": "2026-12-07T07:09:31+00:00",
+   "updated_at": "2026-12-07T07:42:13+00:00",
+   "oldest_fetched_at": "2026-12-07T07:42:13+00:00",
    "exchange_count": 1,
    "method": "mean_bid_ask_mid",
    "method_note": "No exchange published a last for this pair. price is the arithmetic mean of (bid+ask)/2 from exchanges that published both. It is not a last-trade average.",
@@ -290,7 +290,7 @@
      "volume_quote": null,
      "volume_base_24h": null,
      "volume_quote_24h": null,
-     "fetched_at": "2026-12-07T07:09:31+00:00",
+     "fetched_at": "2026-12-07T07:42:13+00:00",
      "source_url": "https://api.coinmotion.com/v2/rates",
      "included_in_price": true
     }
@@ -316,8 +316,8 @@
    "name": "USD Coin",
    "quote": "EUR",
    "currency": "EUR",
-   "updated_at": "2026-12-07T07:09:31+00:00",
-   "oldest_fetched_at": "2026-12-07T07:09:29+00:00",
+   "updated_at": "2026-12-07T07:42:13+00:00",
+   "oldest_fetched_at": "2026-12-07T07:42:11+00:00",
    "exchange_count": 2,
    "method": "mean_last",
    "method_note": "Arithmetic mean of last prices from exchanges that published a last for this pair. Exchanges without a last stay in contributors and are left out of last, min and max. Not weighted by volume. mid is the mean of bid/ask midpoints and is not mixed into last.",
@@ -328,10 +328,10 @@
    "last_count": 1,
    "last_min": "0.9378184403",
    "last_max": "0.9378184403",
-   "mid": "0.923693347825",
+   "mid": "0.923705847825",
    "mid_count": 2,
    "mid_min": "0.92341169565",
-   "mid_max": "0.923975",
+   "mid_max": "0.92400",
    "vwap": null,
    "volume_used_for_price": false,
    "volume": {
@@ -365,7 +365,7 @@
      "volume_quote": null,
      "volume_base_24h": "197.746164",
      "volume_quote_24h": "185.4499990977",
-     "fetched_at": "2026-12-07T07:09:29+00:00",
+     "fetched_at": "2026-12-07T07:42:11+00:00",
      "source_url": "https://api.nbx.com/tickers",
      "included_in_price": true
     },
@@ -375,15 +375,15 @@
      "country": "FI",
      "last": null,
      "bid": "0.92043",
-     "ask": "0.92752",
-     "mid": "0.923975",
+     "ask": "0.92757",
+     "mid": "0.92400",
      "included_in_last": false,
      "included_in_mid": true,
      "volume_base": null,
      "volume_quote": null,
      "volume_base_24h": null,
      "volume_quote_24h": null,
-     "fetched_at": "2026-12-07T07:09:31+00:00",
+     "fetched_at": "2026-12-07T07:42:13+00:00",
      "source_url": "https://api.coinmotion.com/v2/rates",
      "included_in_price": false
     }
