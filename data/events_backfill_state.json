@@ -2399,6 +2399,194 @@
     }
    ],
    "taper": "full"
+  },
+  {
+   "retrieved_at": "2026-12-08T12:00:00+00:00",
+   "included": 1,
+   "by_country": {
+    "NO": 26,
+    "SE": 18,
+    "DK": 10,
+    "FI": 13,
+    "IS": 3,
+    "FO": 0,
+    "GL": 0,
+    "AX": 0
+   },
+   "by_year": {
+    "2013": 2,
+    "2014": 5,
+    "2017": 6,
+    "2018": 11,
+    "2022": 3,
+    "2023": 5,
+    "2025": 8,
+    "2026": 14,
+    "2016": 4,
+    "2019": 3,
+    "2024": 2,
+    "2015": 4,
+    "2020": 2,
+    "2012": 1
+   },
+   "by_country_year": {
+    "NO": {
+     "2022": 2,
+     "2023": 3,
+     "2016": 2,
+     "2017": 2,
+     "2026": 6,
+     "2025": 4,
+     "2015": 2,
+     "2019": 1,
+     "2014": 1,
+     "2020": 1,
+     "2018": 2
+    },
+    "SE": {
+     "2017": 2,
+     "2014": 3,
+     "2015": 1,
+     "2026": 4,
+     "2018": 2,
+     "2023": 1,
+     "2016": 1,
+     "2024": 1,
+     "2025": 2,
+     "2013": 1
+    },
+    "DK": {
+     "2013": 1,
+     "2018": 3,
+     "2023": 1,
+     "2024": 1,
+     "2019": 1,
+     "2026": 1,
+     "2025": 1,
+     "2022": 1
+    },
+    "FI": {
+     "2014": 1,
+     "2025": 1,
+     "2026": 3,
+     "2016": 1,
+     "2019": 1,
+     "2018": 2,
+     "2020": 1,
+     "2012": 1,
+     "2017": 1,
+     "2015": 1
+    },
+    "IS": {
+     "2018": 2,
+     "2017": 1
+    },
+    "FO": {},
+    "GL": {},
+    "AX": {}
+   },
+   "years_with_events": [
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "note": "Two past events were stored. Nordic Blockchain Conference 2022 on 1 December 2022 at Dansk Industri headquarter in Copenhagen, from the Nordic Blockchain Association page. The page does not state a clock, so the row is the day. Dansk Industri co-hosted. No count was stored. Mainstreaming Cryptos on 17 November 2021, 11:00–12:00 EET, was read on the Helsinki Fintech Farm page and not stored. The page calls it a free online webinar and does not name a city. The backfill file has no credit field for an online event, so the row was left out. No calendar event that ended after 4 December 2026 was copied into this archive. The Helsinki meetup of 4 December 2026 is marked rejected. The organiser page says that Friday was moved to Saturday 5 December at Wunderdog, Kaisaniemenkatu 1 C, because Faro was booked. That Saturday row is already on the calendar as pending. No public recording of it was found. What Nordic Banks Are Actually Doing with Blockchain, 8 December 2026 in Stockholm, had not ended. The FIN-FSA briefing on 15 May 2019 at Suomen Pankki's auditorium, Rauhankatu 19, Helsinki, was read and not stored. The supervision release says it was aimed at virtual-currency providers, authorities and relevant advocacy groups, and that the right to attend was confirmed separately. A YouTube query for the 4 December premiere Kaka må bli større found the lecture. It is linked to Mining & proof of work. Bitcoin-mining i Norge by Sander Berg Stople still said Premiere on 11 December 2026. It was not public. Faroe Islands, Greenland and Åland first pages were opened again and still have no dated public crypto event. The counts below are the whole archive. One event was added. Taper level unchanged: full.",
+   "queries": [
+    "https://www.nordicblockchain.com/news-articles/nordic-blockchain-conference-2022",
+    "https://www.helsinkifintech.fi/event/mainstreaming-cryptos/",
+    "https://www.finanssivalvonta.fi/tiedotteet-ja-julkaisut/valvottavatiedotteet/2019/virtuaalivaluutan-tarjoajat-finanssivalvonnan-valvontaan--tiedotustilaisuus-virtuaalivaluuttojen-tarjoajille-15.5",
+    "https://www.meetup.com/helsinki-bitcoin-hobbyists/events/qjzrxgyjcqbgb/",
+    "https://www.youtube.com/watch?v=THO8MhlA9gE",
+    "https://www.youtube.com/watch?v=YWuR4mnwpUw",
+    "Faroe Islands, Greenland and Åland: first-page searches on 2026-12-08"
+   ],
+   "sources_used": [
+    "Nordic Blockchain Association"
+   ],
+   "rejected": [
+    {
+     "host": "internationalconferencealerts.com",
+     "reason": "Predatory conference listing. Not a source."
+    },
+    {
+     "host": "waset.org",
+     "reason": "Predatory conference listing. Not a source."
+    },
+    {
+     "host": "conferenceindex.org",
+     "reason": "Predatory conference listing. Not a source."
+    }
+   ],
+   "skipped": [
+    {
+     "name": "Discussion about Bitcoin and related topics, 4 December 2026, Helsinki",
+     "reason": "The calendar row is rejected. The organiser page says the Friday at Faro was moved to Saturday 5 December. No recording."
+    },
+    {
+     "name": "Discussion about Bitcoin and related topics, 5 December 2026, Helsinki",
+     "reason": "Already on the calendar as pending. Meetup states Saturday 5 December 2026, 16:00–23:00, at Wunderdog, Kaisaniemenkatu 1 C. No public recording."
+    },
+    {
+     "name": "What Nordic Banks Are Actually Doing with Blockchain, 8 December 2026",
+     "reason": "On the calendar. It had not ended."
+    },
+    {
+     "name": "Tiedotustilaisuus virtuaalivaluuttojen tarjoajille, 15 May 2019",
+     "reason": "Finanssivalvonta states Wednesday 15 May 2019, 13:00–15:30, at Suomen Pankki's auditorium, Rauhankatu 19, Helsinki. Not stored: the release says the briefing was for providers, authorities and advocacy groups, and that attendance was confirmed separately."
+    },
+    {
+     "name": "Bitcoin-mining i Norge, Sander Berg Stople",
+     "reason": "The watch page says Premiere on 11 December 2026. It was not public yet. oEmbed did not return a title."
+    },
+    {
+     "name": "Bitcoin og strøm, Dagsnytt 18, 2 December 2026",
+     "reason": "A television debate on NRK. Not a talk at a stated event."
+    },
+    {
+     "name": "BPI inviterer til bitcoinkonferanse, Kaupr, 1 December 2026",
+     "reason": "An interview about a conference planned for 23 April 2027. Not a talk at an event that has been held."
+    },
+    {
+     "name": "Christopher Jämthagen, Ekonomihögskolan i Lund, 25 August 2017",
+     "reason": "The title names the school and the day. The description is empty and the channel is a person, not the school. Not stored."
+    },
+    {
+     "name": "Kom igång med kryptovalutor, Goto 10, 4 December 2021",
+     "reason": "A trading lesson. The page does not state the city."
+    },
+    {
+     "name": "Maanantai-illan Konsensus, 2 July 2018",
+     "reason": "A streamed conversation. The page does not state a venue."
+    },
+    {
+     "name": "Vad är Bitcoin? Eric Wall, Stockholm Life",
+     "reason": "An interview on a show. Not a talk at a stated event."
+    },
+    {
+     "name": "Sustainable Money Systems, Oslo, 9 February 2019",
+     "reason": "A conference session on the monetary system. The page that was read does not discuss bitcoin, cryptocurrency or blockchain."
+    },
+    {
+     "name": "Virtuaalivaluutta, TID Business Forum, Porvoo, 8–10 March 2018",
+     "reason": "An interview at a business forum. The forum is not a crypto event, and the page does not state which of the three days the interview was."
+    },
+    {
+     "name": "Mainstreaming Cryptos, 17 November 2021",
+     "reason": "Helsinki Fintech Farm states a free webinar on 17 November 2021, 11:00–12:00 EET, address Online. Not stored: the backfill schema has no credit for an online event, and the page does not name a city."
+    }
+   ],
+   "taper": "full"
   }
  ]
 }
