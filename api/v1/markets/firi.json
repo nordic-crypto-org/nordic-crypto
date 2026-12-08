@@ -1,7 +1,7 @@
 {
  "api_version": "1",
  "name": "Nordic Crypto",
- "generated_at": "2026-12-08T15:37:57+00:00",
+ "generated_at": "2026-12-08T19:56:40+00:00",
  "preview": false,
  "kind": "markets",
  "disclaimer": "Market data, not investment advice. Each figure is the value published by the named exchange at fetched_at. Nordic Crypto does not set these prices and does not tell anyone to buy or sell.",
@@ -25,7 +25,7 @@
   "cors": true,
   "note": "Norwegian exchange (also lists DKK pairs). last, high, low, volume and change come from GET /v2/markets/{market}. bid and ask come from GET /v2/markets/tickers. The public payload does not name a 24-hour window on those fields.",
   "status": "ok",
-  "fetched_at": "2026-12-08T15:37:54+00:00",
+  "fetched_at": "2026-12-08T19:53:18+00:00",
   "error": null,
   "ticker_count": 6
  },
@@ -37,23 +37,23 @@
    "exchange_symbol": "BTCNOK",
    "base": "BTC",
    "quote": "NOK",
-   "last": "466000.00",
-   "bid": "461300.0000000000000000",
-   "ask": "474634.0200000000000000",
+   "last": "477216.50",
+   "bid": "467113.0200000000000000",
+   "ask": "478991.8300000000000000",
    "exchange": {
     "id": "firi",
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-12-08T15:37:54+00:00",
+   "fetched_at": "2026-12-08T19:53:18+00:00",
    "source_url": "https://api.firi.com/v2/markets/BTCNOK",
-   "volume_base": "2.49",
+   "volume_base": "2.05",
    "volume_quote": null,
    "volume_base_24h": null,
    "volume_quote_24h": null,
-   "high": "479875.95",
-   "low": "465000.00",
-   "change_pct": "0.19"
+   "high": "479012.59",
+   "low": "457016.32",
+   "change_pct": "-0.25"
   },
   {
    "id": "firi:ETH-NOK",
@@ -61,23 +61,23 @@
    "exchange_symbol": "ETHNOK",
    "base": "ETH",
    "quote": "NOK",
-   "last": "14550.00",
-   "bid": "14650.0000000000000000",
+   "last": "13931.00",
+   "bid": "13900.0300000000000000",
    "ask": "14999.9900000000000000",
    "exchange": {
     "id": "firi",
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-12-08T15:37:54+00:00",
+   "fetched_at": "2026-12-08T19:53:18+00:00",
    "source_url": "https://api.firi.com/v2/markets/ETHNOK",
-   "volume_base": "7.82",
+   "volume_base": "7.28",
    "volume_quote": null,
    "volume_base_24h": null,
    "volume_quote_24h": null,
    "high": "14999.99",
-   "low": "14300.00",
-   "change_pct": "0.34"
+   "low": "13931.00",
+   "change_pct": "-2.58"
   },
   {
    "id": "firi:SOL-NOK",
@@ -85,23 +85,23 @@
    "exchange_symbol": "SOLNOK",
    "base": "SOL",
    "quote": "NOK",
-   "last": "595.50",
-   "bid": "570.0300000000000000",
+   "last": "570.03",
+   "bid": "590.0100000000000000",
    "ask": "624.1000000000000000",
    "exchange": {
     "id": "firi",
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-12-08T15:37:54+00:00",
+   "fetched_at": "2026-12-08T19:53:18+00:00",
    "source_url": "https://api.firi.com/v2/markets/SOLNOK",
-   "volume_base": "288.01",
+   "volume_base": "231.38",
    "volume_quote": null,
    "volume_base_24h": null,
    "volume_quote_24h": null,
    "high": "630.00",
-   "low": "590.00",
-   "change_pct": "-0.75"
+   "low": "570.03",
+   "change_pct": "-3.38"
   },
   {
    "id": "firi:XRP-NOK",
@@ -109,23 +109,23 @@
    "exchange_symbol": "XRPNOK",
    "base": "XRP",
    "quote": "NOK",
-   "last": "7.74",
-   "bid": "7.7100000000000000",
+   "last": "7.71",
+   "bid": "7.5200000000000000",
    "ask": "8.1600000000000000",
    "exchange": {
     "id": "firi",
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-12-08T15:37:54+00:00",
+   "fetched_at": "2026-12-08T19:53:18+00:00",
    "source_url": "https://api.firi.com/v2/markets/XRPNOK",
-   "volume_base": "5274.85",
+   "volume_base": "10686.57",
    "volume_quote": null,
    "volume_base_24h": null,
    "volume_quote_24h": null,
    "high": "8.24",
-   "low": "7.74",
-   "change_pct": "-1.4"
+   "low": "7.71",
+   "change_pct": "-6.43"
   },
   {
    "id": "firi:ADA-NOK",
@@ -141,15 +141,15 @@
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-12-08T15:37:54+00:00",
+   "fetched_at": "2026-12-08T19:53:18+00:00",
    "source_url": "https://api.firi.com/v2/markets/ADANOK",
-   "volume_base": "3290.18",
+   "volume_base": "3281.98",
    "volume_quote": null,
    "volume_base_24h": null,
    "volume_quote_24h": null,
-   "high": "1.37",
+   "high": "1.36",
    "low": "1.24",
-   "change_pct": "8.87"
+   "change_pct": "-1.46"
   },
   {
    "id": "firi:USDC-NOK",
@@ -165,7 +165,7 @@
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-12-08T15:37:54+00:00",
+   "fetched_at": "2026-12-08T19:53:18+00:00",
    "source_url": "https://api.firi.com/v2/markets/USDCNOK",
    "volume_base": "1982.17",
    "volume_quote": null,
