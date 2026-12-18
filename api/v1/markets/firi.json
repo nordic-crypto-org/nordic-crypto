@@ -1,7 +1,7 @@
 {
  "api_version": "1",
  "name": "Nordic Crypto",
- "generated_at": "2026-12-18T14:21:44+00:00",
+ "generated_at": "2026-12-18T16:21:17+00:00",
  "preview": false,
  "kind": "markets",
  "disclaimer": "Market data, not investment advice. Each figure is the value published by the named exchange at fetched_at. Nordic Crypto does not set these prices and does not tell anyone to buy or sell.",
@@ -25,7 +25,7 @@
   "cors": true,
   "note": "Norwegian exchange (also lists DKK pairs). last, high, low, volume and change come from GET /v2/markets/{market}. bid and ask come from GET /v2/markets/tickers. The public payload does not name a 24-hour window on those fields.",
   "status": "ok",
-  "fetched_at": "2026-12-18T14:18:25+00:00",
+  "fetched_at": "2026-12-18T16:21:13+00:00",
   "error": null,
   "ticker_count": 6
  },
@@ -38,22 +38,22 @@
    "base": "BTC",
    "quote": "NOK",
    "last": "440000.00",
-   "bid": "441000.1800000000000000",
-   "ask": "445609.9200000000000000",
+   "bid": "450772.3100000000000000",
+   "ask": "456684.7900000000000000",
    "exchange": {
     "id": "firi",
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-12-18T14:18:25+00:00",
+   "fetched_at": "2026-12-18T16:21:13+00:00",
    "source_url": "https://api.firi.com/v2/markets/BTCNOK",
-   "volume_base": "1.32",
+   "volume_base": "1.25",
    "volume_quote": null,
    "volume_base_24h": null,
    "volume_quote_24h": null,
-   "high": "465000.00",
+   "high": "461555.00",
    "low": "440000.00",
-   "change_pct": "-5.45"
+   "change_pct": "-3.51"
   },
   {
    "id": "firi:ETH-NOK",
@@ -62,22 +62,22 @@
    "base": "ETH",
    "quote": "NOK",
    "last": "14250.00",
-   "bid": "14100.0100000000000000",
+   "bid": "14850.0000000000000000",
    "ask": "15354.9200000000000000",
    "exchange": {
     "id": "firi",
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-12-18T14:18:25+00:00",
+   "fetched_at": "2026-12-18T16:21:13+00:00",
    "source_url": "https://api.firi.com/v2/markets/ETHNOK",
-   "volume_base": "21.32",
+   "volume_base": "0.59",
    "volume_quote": null,
    "volume_base_24h": null,
    "volume_quote_24h": null,
-   "high": "15000.00",
+   "high": "14300.00",
    "low": "14250.00",
-   "change_pct": "-0.35"
+   "change_pct": "-5"
   },
   {
    "id": "firi:SOL-NOK",
@@ -86,16 +86,16 @@
    "base": "SOL",
    "quote": "NOK",
    "last": "550.00",
-   "bid": "550.0000000000000000",
+   "bid": "560.0100000000000000",
    "ask": "590.0000000000000000",
    "exchange": {
     "id": "firi",
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-12-18T14:18:25+00:00",
+   "fetched_at": "2026-12-18T16:21:13+00:00",
    "source_url": "https://api.firi.com/v2/markets/SOLNOK",
-   "volume_base": "1600.83",
+   "volume_base": "1600.81",
    "volume_quote": null,
    "volume_base_24h": null,
    "volume_quote_24h": null,
@@ -110,14 +110,14 @@
    "base": "XRP",
    "quote": "NOK",
    "last": "7.55",
-   "bid": "7.4300000000000000",
+   "bid": "7.5100000000000000",
    "ask": "7.9100000000000000",
    "exchange": {
     "id": "firi",
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-12-18T14:18:25+00:00",
+   "fetched_at": "2026-12-18T16:21:13+00:00",
    "source_url": "https://api.firi.com/v2/markets/XRPNOK",
    "volume_base": "2635.51",
    "volume_quote": null,
@@ -134,14 +134,14 @@
    "base": "ADA",
    "quote": "NOK",
    "last": "1.29",
-   "bid": "1.2500000000000000",
+   "bid": "1.2600000000000000",
    "ask": "1.3400000000000000",
    "exchange": {
     "id": "firi",
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-12-18T14:18:25+00:00",
+   "fetched_at": "2026-12-18T16:21:13+00:00",
    "source_url": "https://api.firi.com/v2/markets/ADANOK",
    "volume_base": "775.19",
    "volume_quote": null,
@@ -165,7 +165,7 @@
     "name": "Firi",
     "country": "NO"
    },
-   "fetched_at": "2026-12-18T14:18:25+00:00",
+   "fetched_at": "2026-12-18T16:21:13+00:00",
    "source_url": "https://api.firi.com/v2/markets/USDCNOK",
    "volume_base": "0",
    "volume_quote": null,
