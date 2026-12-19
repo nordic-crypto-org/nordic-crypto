@@ -53,7 +53,7 @@ def rtl(lang): return bool(RTL.get(lang))
 # quick second choice shown next to the switcher (Norway: nynorsk <-> bokmål; Finland: Swedish)
 QUICK = {"nn": "nb", "nb": "nn", "fi": "sv"}
 # source-language value in data (news items) -> ISO code. Not the site-language list.
-SRC_LANG = {"Norwegian": "no", "Swedish": "sv", "Danish": "da", "Finnish": "fi", "Icelandic": "is", "English": "en"}
+SRC_LANG = {"Norwegian": "no", "Swedish": "sv", "Danish": "da", "Finnish": "fi", "Icelandic": "is", "English": "en", "German": "de"}
 # Page language -> the news-item language name that counts as "the same language" (so we do not mark it foreign).
 SAME_LANG = {
     "nn": "Norwegian", "nb": "Norwegian", "sv": "Swedish", "da": "Danish", "fi": "Finnish", "is": "Icelandic", "en": "English",
