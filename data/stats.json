@@ -1,7 +1,7 @@
 {
  "api_version": "1",
  "name": "Nordic Crypto",
- "generated_at": "2026-12-23T10:27:05Z",
+ "generated_at": "2026-12-24T10:41:23Z",
  "preview": false,
  "source": "Cloudflare Web Analytics",
  "status": "ok",
@@ -9,8 +9,8 @@
  "note": "Aggregate counts from Cloudflare Web Analytics, which uses no cookies. visits is Cloudflare's visit count (a page view that arrives from another site or with no referrer); pageviews counts every page load. For each of the last 30 UTC days, paths lists visits and page views per page path, with query strings and fragments removed. Days are UTC dates. Weeks are ISO weeks (Monday to Sunday). partial is true for a period that is not finished or that starts before the first day with data.",
  "schema": 2,
  "first_date": "2026-10-17",
- "last_date": "2026-12-23",
- "updated_at": "2026-12-23T10:27:05Z",
+ "last_date": "2026-12-24",
+ "updated_at": "2026-12-24T10:41:23Z",
  "daily": [
   {
    "date": "2026-10-17",
@@ -205,8 +205,7 @@
   {
    "date": "2026-11-24",
    "visits": 0,
-   "pageviews": 0,
-   "paths": []
+   "pageviews": 0
   },
   {
    "date": "2026-11-25",
@@ -332,13 +331,7 @@
    "date": "2026-12-15",
    "visits": 0,
    "pageviews": 0,
-   "paths": [
-    {
-     "path": "/",
-     "visits": 2,
-     "pageviews": 2
-    }
-   ]
+   "paths": []
   },
   {
    "date": "2026-12-16",
@@ -415,8 +408,26 @@
    "date": "2026-12-23",
    "visits": 0,
    "pageviews": 0,
+   "paths": [
+    {
+     "path": "/player",
+     "visits": 3,
+     "pageviews": 3
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "visits": 0,
+   "pageviews": 0,
    "partial": true,
-   "paths": []
+   "paths": [
+    {
+     "path": "/player",
+     "visits": 1,
+     "pageviews": 1
+    }
+   ]
   }
  ],
  "weekly": [
@@ -513,7 +524,7 @@
   {
    "week": "2026-W52",
    "start": "2026-12-21",
-   "days": 3,
+   "days": 4,
    "visits": 0,
    "pageviews": 0,
    "end": "2026-12-27",
@@ -537,7 +548,7 @@
   },
   {
    "month": "2026-12",
-   "days": 23,
+   "days": 24,
    "visits": 0,
    "pageviews": 0,
    "partial": true
