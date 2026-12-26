@@ -1,7 +1,7 @@
 {
  "api_version": "1",
  "name": "Nordic Crypto",
- "generated_at": "2026-12-25T10:48:48Z",
+ "generated_at": "2026-12-26T10:19:17Z",
  "preview": false,
  "source": "Cloudflare Web Analytics",
  "status": "ok",
@@ -9,8 +9,8 @@
  "note": "Aggregate counts from Cloudflare Web Analytics, which uses no cookies. visits is Cloudflare's visit count (a page view that arrives from another site or with no referrer); pageviews counts every page load. For each of the last 30 UTC days, paths lists visits and page views per page path, with query strings and fragments removed. Days are UTC dates. Weeks are ISO weeks (Monday to Sunday). partial is true for a period that is not finished or that starts before the first day with data.",
  "schema": 2,
  "first_date": "2026-10-17",
- "last_date": "2026-12-25",
- "updated_at": "2026-12-25T10:48:48Z",
+ "last_date": "2026-12-26",
+ "updated_at": "2026-12-26T10:19:17Z",
  "daily": [
   {
    "date": "2026-10-17",
@@ -215,8 +215,7 @@
   {
    "date": "2026-11-26",
    "visits": 0,
-   "pageviews": 0,
-   "paths": []
+   "pageviews": 0
   },
   {
    "date": "2026-11-27",
@@ -342,13 +341,7 @@
    "date": "2026-12-17",
    "visits": 0,
    "pageviews": 0,
-   "paths": [
-    {
-     "path": "/",
-     "visits": 1,
-     "pageviews": 1
-    }
-   ]
+   "paths": []
   },
   {
    "date": "2026-12-18",
@@ -420,8 +413,46 @@
    "date": "2026-12-25",
    "visits": 0,
    "pageviews": 0,
+   "paths": [
+    {
+     "path": "/player",
+     "visits": 5,
+     "pageviews": 5
+    },
+    {
+     "path": "/",
+     "visits": 2,
+     "pageviews": 2
+    },
+    {
+     "path": "/stats",
+     "visits": 1,
+     "pageviews": 1
+    }
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "visits": 10,
+   "pageviews": 10,
    "partial": true,
-   "paths": []
+   "paths": [
+    {
+     "path": "/player",
+     "visits": 2,
+     "pageviews": 2
+    },
+    {
+     "path": "/",
+     "visits": 1,
+     "pageviews": 1
+    },
+    {
+     "path": "/stats",
+     "visits": 1,
+     "pageviews": 1
+    }
+   ]
   }
  ],
  "weekly": [
@@ -518,9 +549,9 @@
   {
    "week": "2026-W52",
    "start": "2026-12-21",
-   "days": 5,
-   "visits": 0,
-   "pageviews": 0,
+   "days": 6,
+   "visits": 10,
+   "pageviews": 10,
    "end": "2026-12-27",
    "partial": true
   }
@@ -542,9 +573,9 @@
   },
   {
    "month": "2026-12",
-   "days": 25,
-   "visits": 0,
-   "pageviews": 0,
+   "days": 26,
+   "visits": 10,
+   "pageviews": 10,
    "partial": true
   }
  ]
