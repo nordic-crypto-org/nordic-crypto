@@ -52,6 +52,7 @@ T = {
 FROM_NC = {"en": "From Nordic Crypto", "nn": "Frå Nordic Crypto", "nb": "Fra Nordic Crypto", "sv": "Från Nordic Crypto", "da": "Fra Nordic Crypto", "fi": "Nordic Cryptolta", "is": "Frá Nordic Crypto"}
 URL_RE = re.compile(r"https?://[^\s<>()]+[^\s<>().,;:!?]")
 NEW_PODS = {"en": "New podcasts", "nn": "Nye podkastar", "nb": "Nye podkaster", "sv": "Nya poddar", "da": "Nye podcasts", "fi": "Uudet podcastit", "is": "Ný hlaðvörp"}
+NEW_RESEARCH = {"en": "New research", "nn": "Ny forsking", "nb": "Ny forskning", "sv": "Ny forskning", "da": "Ny forskning", "fi": "Uusi tutkimus", "is": "Nýjar rannsóknir"}
 NO_AIKI = re.compile(r"(?<![\w-])(?:AI|KI)(?![\w])")
 COUNTRY_ORDER = ["NO", "SE", "DK", "FI", "IS", "NORDIC", "EU"]
 
@@ -68,6 +69,26 @@ def new_podcasts(since, until, path=os.path.join(ROOT, "data", "podcasts.json"))
     if not os.path.exists(path): return []
     rows = json.load(open(path, encoding="utf-8")).get("podcasts") or []
     return [p for p in rows if p.get("added_at") and since <= dt.date.fromisoformat(p["added_at"]) <= until]
+
+def new_research(since, until, path=os.path.join(ROOT, "newsletter", "research_queue.json")):
+    """Academic works whose added_at falls inside this issue's window. A missing or empty queue renders nothing."""
+    if not os.path.exists(path) or os.path.getsize(path) == 0: return []
+    try:
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, json.JSONDecodeError):
+        return []
+    rows = doc.get("items") if isinstance(doc, dict) else None
+    if not isinstance(rows, list): return []
+    out = []
+    for r in rows:
+        if not isinstance(r, dict) or not r.get("added_at"): continue
+        try:
+            day = dt.date.fromisoformat(r["added_at"])
+        except ValueError:
+            continue
+        if since <= day <= until: out.append(r)
+    return out
 
 def featured(until, path=os.path.join(ROOT, "newsletter", "featured.json")):
     """House items (newsletter/featured.json) whose [from, until] window contains this issue's until date."""
@@ -99,7 +120,7 @@ def render_featured(feats, lang):
                 md += [para, ""]; tx += [para, ""]; hm.append(f'<p style="margin:0 0 10px;text-align:left">{_linkify(para)}</p>')
     return md, tx, hm
 
-def render(items, lang, since, until, pods=(), feats=()):
+def render(items, lang, since, until, pods=(), feats=(), research=()):
     s = T[lang]; home = BASE + ("" if lang == "en" else lang + "/")
     rng = f"{i18n.short_dm(lang, since)}–{i18n.short_date(lang, until)}"
     md = [f"# {s['h']}", f"*{rng}*", "", s["intro"], ""]; tx = [s["h"], rng, "", s["intro"], ""]
@@ -128,6 +149,26 @@ def render(items, lang, since, until, pods=(), feats=()):
         md += [f"## {h}", ""] + [f"- [{p['name']}]({url}#{p['id']}) ({p['country']})" for p in pods] + [""]
         tx += [h.upper(), ""] + [f"{p['name']} ({p['country']}): {url}#{p['id']}" for p in pods] + [""]
         hm.append(f'<h2 style="font-size:18px;margin:20px 0 6px">{html.escape(h)}</h2><ul>' + "".join(f'<li><a href="{html.escape(url)}#{html.escape(p["id"])}">{html.escape(p["name"])}</a> ({p["country"]})</li>' for p in pods) + "</ul>")
+    if research:
+        h = NEW_RESEARCH[lang]
+        md += [f"## {h}", ""]; tx += [h.upper(), ""]; bits = []
+        for r in research:
+            title = r.get("title") or ""
+            url = r.get("url") or ""
+            authors = r.get("authors") or []
+            if isinstance(authors, str): authors = [authors]
+            meta = " · ".join(x for x in (", ".join(a for a in authors if a), r.get("institution") or "", str(r.get("year") or "")) if x)
+            extra = f" · {meta}" if meta else ""
+            if url:
+                md.append(f"- [{title}]({url}){extra}")
+                tx.append(f"{title}{extra}: {url}")
+                bits.append(f'<li><a href="{html.escape(url)}">{html.escape(title)}</a>{html.escape(extra)}</li>')
+            else:
+                md.append(f"- {title}{extra}")
+                tx.append(f"{title}{extra}")
+                bits.append(f"<li>{html.escape(title + extra)}</li>")
+        md.append(""); tx.append("")
+        hm.append(f'<h2 style="font-size:18px;margin:20px 0 6px">{html.escape(h)}</h2><ul>' + "".join(bits) + "</ul>")
     md += [f"[{s['more']}]({home})", "", "---", "", s["foot"], "", s["sign"], "", f"*{s['why']}*", ""]
     tx += [f"{s['more']}: {home}", "", "--", s["foot"], "", s["sign"], "", s["why"], "{{unsubscribe}}", ""]
     hm.append(f'<p style="text-align:left"><a href="{home}">{html.escape(s["more"])}</a></p><hr style="border:0;border-top:1px solid #d1d5db">'
@@ -145,10 +186,11 @@ def main(argv=None):
     news = json.load(open(os.path.join(o.site_dir, "data", "news.json"), encoding="utf-8"))
     if news.get("preview"): raise SystemExit("digest: refusing preview data")
     until = dt.date.fromisoformat(o.until) if o.until else dt.datetime.now(OSLO).date(); since = until - dt.timedelta(days=o.days - 1)
-    items = pick(news["items"], since, until); md, tx, hp = render(items, o.lang, since, until, new_podcasts(since, until), featured(until))
+    research = new_research(since, until)
+    items = pick(news["items"], since, until); md, tx, hp = render(items, o.lang, since, until, new_podcasts(since, until), featured(until), research)
     if o.lang in ("nn", "nb"):
         bad = [m.group(0) for m in NO_AIKI.finditer(re.sub(r"https?://\S+", "", md))]
-        own = [b for b in bad if not any(b in i["title"] for i in items)]   # external headlines stay as published
+        own = [b for b in bad if not any(b in i["title"] for i in items) and not any(b in (r.get("title") or "") for r in research)]   # external headlines and paper titles stay as published
         if own: raise SystemExit(f"digest: «AI»/«KI» in our own Norwegian text: {own}")
     os.makedirs(o.out, exist_ok=True); stem = os.path.join(o.out, f"digest-{until:%Y-%m-%d}-{o.lang}")
     for ext, body in (("md", md), ("txt", tx), ("html", hp)): open(f"{stem}.{ext}", "w", encoding="utf-8").write(body)
