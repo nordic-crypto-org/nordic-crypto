@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { claimTable, loadTestCards, NOW } from "./fixtures.mjs";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { Address, AddressType, GroupToken, Networks, PrivateKey, Transaction } from "libnexa-ts";
 import { signNexaMint } from "../src/nexa/sign.js";
 import { signNexaChallenge, verifyNexaChallenge } from "../src/nexa/message.js";
@@ -49,6 +50,38 @@ test("a Nexa testnet mint pays the NFT and 1000 NEXA to the visitor", () => {
   const nft = tx.outputs.find((o) => o.groupData && o.groupData.groupAmount === "1");
   assert.ok(nft, "visitor NFT quantity is 1");
   assert.equal(JSON.stringify(signed).includes(hot.toWIF()), false);
+});
+
+// The Nexa NFT spec and Wally (assets.kt getNftFile) require the edition
+// subgroup data to be the raw double SHA-256 of the zip. The card index
+// carries zip_hash in display order (tools/event_nft.py zip_hash reverses it).
+// The hash is not a byte palindrome, so a wrong byte order fails here.
+const FIXTURE_ZIP = Buffer.from("nordic-crypto edition zip fixture\n");
+const FIXTURE_SHA256D_RAW = "9d9657a656447f18b57366b41bd14351c72e27261c92aaf8917b474459a82353";
+const FIXTURE_CARD_ZIP_HASH = "5323a85944477b91f8aa921c26272ec75143d11bb46673b5187f4456a657969d";
+
+test("a Nexa edition subgroup is parent + the raw sha256d of the zip", () => {
+  const sha = (b) => createHash("sha256").update(b).digest();
+  assert.equal(sha(sha(FIXTURE_ZIP)).toString("hex"), FIXTURE_SHA256D_RAW);
+  const parent = parentGroup();
+  const auth = GroupToken.authFlags.AUTHORITY | GroupToken.authFlags.MINT | GroupToken.authFlags.BATON | GroupToken.authFlags.SUBGROUP;
+  const signed = signNexaMint({
+    secret: nexaKey().toWIF(),
+    recipient: nexaKey().toAddress().toString(),
+    parentGroup: parent,
+    zipUrl: "https://nordiccrypto.no/assets/nft/card.zip",
+    zipHash: FIXTURE_CARD_ZIP_HASH,
+    authority: { outpoint: "11".repeat(32), satoshis: 2000, groupAmount: auth },
+    funds: [{ outpoint: "22".repeat(32), satoshis: 500000 }],
+  });
+  const tx = new Transaction(signed.hex);
+  const parentBytes = Buffer.from(Address.fromString(parent).data);
+  const scripts = tx.outputs.map((o) => Buffer.from(o.scriptPubKey.toBuffer()));
+  const nft = scripts.filter((b) => b[0] === 0x40 && b.subarray(1, 33).equals(parentBytes));
+  assert.equal(nft.length, 1, "one edition NFT output with a 64-byte group id");
+  assert.equal(nft[0].subarray(33, 65).toString("hex"), FIXTURE_SHA256D_RAW);
+  const opReturn = scripts.find((b) => b[0] === 0x6a).toString("hex");
+  assert.ok(opReturn.includes(FIXTURE_SHA256D_RAW), "OP_RETURN carries the same raw hash");
 });
 
 test("a Nexa mainnet address is refused", () => {
