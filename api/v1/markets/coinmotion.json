@@ -1,7 +1,7 @@
 {
  "api_version": "1",
  "name": "Nordic Crypto",
- "generated_at": "2026-12-28T13:59:32+00:00",
+ "generated_at": "2026-12-28T14:24:17+00:00",
  "preview": false,
  "kind": "markets",
  "disclaimer": "Market data, not investment advice. Each figure is the value published by the named exchange at fetched_at. Nordic Crypto does not set these prices and does not tell anyone to buy or sell.",
@@ -25,7 +25,7 @@
   "cors": true,
   "note": "Finnish broker. Public rates include EUR and SEK. There is no last-trade field, so last is null. bid is the buy field (the price Coinmotion pays for the asset) and ask is the sell field (the price Coinmotion charges). Pairs quoted in BTC or USDC are left out. The response sends Access-Control-Allow-Origin: *.",
   "status": "ok",
-  "fetched_at": "2026-12-28T13:41:57+00:00",
+  "fetched_at": "2026-12-28T14:20:26+00:00",
   "error": null,
   "ticker_count": 20
  },
@@ -38,14 +38,14 @@
    "base": "BTC",
    "quote": "SEK",
    "last": null,
-   "bid": "511821.47",
-   "ask": "516198.27",
+   "bid": "508024.94",
+   "ask": "512343.52",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -54,7 +54,7 @@
    "high": "528302.68",
    "low": "502189.98",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:BTC-EUR",
@@ -63,14 +63,14 @@
    "base": "BTC",
    "quote": "EUR",
    "last": null,
-   "bid": "45539.77",
-   "ask": "45929.20",
+   "bid": "45201.97",
+   "ask": "45586.22",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -79,7 +79,7 @@
    "high": "47006.20",
    "low": "44682.80",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:ETH-SEK",
@@ -88,14 +88,14 @@
    "base": "ETH",
    "quote": "SEK",
    "last": null,
-   "bid": "16237.20",
-   "ask": "16370.27",
+   "bid": "16124.48",
+   "ask": "16253.39",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -104,7 +104,7 @@
    "high": "16931.21",
    "low": "16028.83",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:ETH-EUR",
@@ -113,14 +113,14 @@
    "base": "ETH",
    "quote": "EUR",
    "last": null,
-   "bid": "1444.72",
-   "ask": "1456.56",
+   "bid": "1434.69",
+   "ask": "1446.16",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -129,7 +129,7 @@
    "high": "1506.47",
    "low": "1426.18",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:XRP-SEK",
@@ -138,14 +138,14 @@
    "base": "XRP",
    "quote": "SEK",
    "last": null,
-   "bid": "8.06",
-   "ask": "8.13",
+   "bid": "8.00",
+   "ask": "8.07",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -154,7 +154,7 @@
    "high": "8.49",
    "low": "8.02",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:XRP-EUR",
@@ -163,14 +163,14 @@
    "base": "XRP",
    "quote": "EUR",
    "last": null,
-   "bid": "0.71756",
-   "ask": "0.72404",
+   "bid": "0.71194",
+   "ask": "0.71839",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -179,7 +179,7 @@
    "high": "0.75604",
    "low": "0.71444",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:ADA-SEK",
@@ -188,14 +188,14 @@
    "base": "ADA",
    "quote": "SEK",
    "last": null,
-   "bid": "1.29",
-   "ask": "1.30",
+   "bid": "1.28",
+   "ask": "1.29",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -204,7 +204,7 @@
    "high": "1.33",
    "low": "1.28",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:ADA-EUR",
@@ -213,14 +213,14 @@
    "base": "ADA",
    "quote": "EUR",
    "last": null,
-   "bid": "0.11529",
-   "ask": "0.11637",
+   "bid": "0.11446",
+   "ask": "0.11551",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -229,7 +229,7 @@
    "high": "0.11897",
    "low": "0.11394",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:LTC-SEK",
@@ -238,14 +238,14 @@
    "base": "LTC",
    "quote": "SEK",
    "last": null,
-   "bid": "423.48",
-   "ask": "427.75",
+   "bid": "423.93",
+   "ask": "428.09",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -254,7 +254,7 @@
    "high": "450.23",
    "low": "422.02",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:LTC-EUR",
@@ -263,14 +263,14 @@
    "base": "LTC",
    "quote": "EUR",
    "last": null,
-   "bid": "37.68",
-   "ask": "38.06",
+   "bid": "37.72",
+   "ask": "38.09",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -279,7 +279,7 @@
    "high": "40.06",
    "low": "37.55",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:LINK-SEK",
@@ -288,14 +288,14 @@
    "base": "LINK",
    "quote": "SEK",
    "last": null,
-   "bid": "78.67",
-   "ask": "79.57",
+   "bid": "78.11",
+   "ask": "79.01",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -304,7 +304,7 @@
    "high": "83.50",
    "low": "78.11",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:LINK-EUR",
@@ -313,14 +313,14 @@
    "base": "LINK",
    "quote": "EUR",
    "last": null,
-   "bid": "7.00",
-   "ask": "7.08",
+   "bid": "6.95",
+   "ask": "7.03",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -329,7 +329,7 @@
    "high": "7.43",
    "low": "6.95",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:UNI-SEK",
@@ -338,14 +338,14 @@
    "base": "UNI",
    "quote": "SEK",
    "last": null,
-   "bid": "47.03",
-   "ask": "47.50",
+   "bid": "46.65",
+   "ask": "47.11",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -354,7 +354,7 @@
    "high": "48.86",
    "low": "45.97",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:UNI-EUR",
@@ -363,14 +363,14 @@
    "base": "UNI",
    "quote": "EUR",
    "last": null,
-   "bid": "4.185",
-   "ask": "4.227",
+   "bid": "4.151",
+   "ask": "4.192",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -379,7 +379,7 @@
    "high": "4.348",
    "low": "4.091",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:AAVE-SEK",
@@ -388,14 +388,14 @@
    "base": "AAVE",
    "quote": "SEK",
    "last": null,
-   "bid": "973.29",
-   "ask": "983.63",
+   "bid": "964.30",
+   "ask": "974.42",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -404,7 +404,7 @@
    "high": "1015.33",
    "low": "955.65",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:AAVE-EUR",
@@ -413,14 +413,14 @@
    "base": "AAVE",
    "quote": "EUR",
    "last": null,
-   "bid": "86.60",
-   "ask": "87.52",
+   "bid": "85.80",
+   "ask": "86.70",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -429,7 +429,7 @@
    "high": "90.34",
    "low": "85.03",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:XLM-SEK",
@@ -438,14 +438,14 @@
    "base": "XLM",
    "quote": "SEK",
    "last": null,
-   "bid": "1.15",
+   "bid": "1.14",
    "ask": "1.16",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -454,7 +454,7 @@
    "high": "1.21",
    "low": "1.15",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:XLM-EUR",
@@ -463,14 +463,14 @@
    "base": "XLM",
    "quote": "EUR",
    "last": null,
-   "bid": "0.102629",
-   "ask": "0.103618",
+   "bid": "0.102222",
+   "ask": "0.103226",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -479,7 +479,7 @@
    "high": "0.108346",
    "low": "0.102475",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:USDC-SEK",
@@ -495,7 +495,7 @@
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
@@ -504,7 +504,7 @@
    "high": "10.53",
    "low": "10.49",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   },
   {
    "id": "coinmotion:USDC-EUR",
@@ -513,23 +513,23 @@
    "base": "USDC",
    "quote": "EUR",
    "last": null,
-   "bid": "0.93298",
-   "ask": "0.94022",
+   "bid": "0.93318",
+   "ask": "0.94032",
    "exchange": {
     "id": "coinmotion",
     "name": "Coinmotion",
     "country": "FI"
    },
-   "fetched_at": "2026-12-28T13:41:57+00:00",
+   "fetched_at": "2026-12-28T14:20:26+00:00",
    "source_url": "https://api.coinmotion.com/v2/rates",
    "volume_base": null,
    "volume_quote": null,
    "volume_base_24h": null,
    "volume_quote_24h": null,
-   "high": "0.93730",
+   "high": "0.93740",
    "low": "0.93390",
    "change_pct": null,
-   "exchange_time": "2026-12-28T13:41:11+00:00"
+   "exchange_time": "2026-12-28T14:20:19+00:00"
   }
  ]
 }
