@@ -1,7 +1,7 @@
 {
  "api_version": "1",
  "name": "Nordic Crypto",
- "generated_at": "2026-12-27T10:30:43Z",
+ "generated_at": "2026-12-28T11:53:35Z",
  "preview": false,
  "source": "Cloudflare Web Analytics",
  "status": "ok",
@@ -9,8 +9,8 @@
  "note": "Aggregate counts from Cloudflare Web Analytics, which uses no cookies. visits is Cloudflare's visit count (a page view that arrives from another site or with no referrer); pageviews counts every page load. For each of the last 30 UTC days, paths lists visits and page views per page path, with query strings and fragments removed. Days are UTC dates. Weeks are ISO weeks (Monday to Sunday). partial is true for a period that is not finished or that starts before the first day with data.",
  "schema": 2,
  "first_date": "2026-10-17",
- "last_date": "2026-12-27",
- "updated_at": "2026-12-27T10:30:43Z",
+ "last_date": "2026-12-28",
+ "updated_at": "2026-12-28T11:53:35Z",
  "daily": [
   {
    "date": "2026-10-17",
@@ -225,8 +225,7 @@
   {
    "date": "2026-11-28",
    "visits": 0,
-   "pageviews": 0,
-   "paths": []
+   "pageviews": 0
   },
   {
    "date": "2026-11-29",
@@ -352,13 +351,7 @@
    "date": "2026-12-19",
    "visits": 0,
    "pageviews": 0,
-   "paths": [
-    {
-     "path": "/stats",
-     "visits": 1,
-     "pageviews": 1
-    }
-   ]
+   "paths": []
   },
   {
    "date": "2026-12-20",
@@ -450,8 +443,25 @@
    "date": "2026-12-27",
    "visits": 0,
    "pageviews": 0,
-   "partial": true,
    "paths": []
+  },
+  {
+   "date": "2026-12-28",
+   "visits": 0,
+   "pageviews": 0,
+   "partial": true,
+   "paths": [
+    {
+     "path": "/privacy",
+     "visits": 1,
+     "pageviews": 1
+    },
+    {
+     "path": "/terms",
+     "visits": 1,
+     "pageviews": 1
+    }
+   ]
   }
  ],
  "weekly": [
@@ -552,6 +562,15 @@
    "visits": 20,
    "pageviews": 20,
    "end": "2026-12-27",
+   "partial": false
+  },
+  {
+   "week": "2026-W53",
+   "start": "2026-12-28",
+   "days": 1,
+   "visits": 0,
+   "pageviews": 0,
+   "end": "2027-01-03",
    "partial": true
   }
  ],
@@ -572,7 +591,7 @@
   },
   {
    "month": "2026-12",
-   "days": 27,
+   "days": 28,
    "visits": 20,
    "pageviews": 20,
    "partial": true
