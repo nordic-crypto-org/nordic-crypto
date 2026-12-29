@@ -148,11 +148,19 @@ def public_title_i18n(item, catalogue=None):
             out[lang] = text
     return out
 
-def check(path=None):
+def check(path=None, items=None, d1=False):
     """Exit 1 if a published story is missing a headline or a summary in a site language it needs."""
-    news = json.load(open(os.path.join(ROOT, "data", "news.json"), encoding="utf-8"))
     catalogue = load(path)
-    published = [i for i in news["items"] if i.get("status") == "published" and (i.get("summary") or "").strip()]
+    if items is not None:
+        published = [i for i in items if (i.get("summary") or "").strip() and not i.get("own_story")]
+    elif d1:
+        from tools import d1_store
+        store = d1_store.open_remote()
+        rows = store.query("SELECT payload FROM stories WHERE review_status=?", ["approved"])
+        published = [it for it in (json.loads(r["payload"]) for r in rows) if (it.get("summary") or "").strip() and not it.get("own_story")]
+    else:
+        news = json.load(open(os.path.join(ROOT, "data", "news.json"), encoding="utf-8"))
+        published = [i for i in news["items"] if i.get("status") == "published" and (i.get("summary") or "").strip()]
     bad = []
     for it in published:
         lang_name = it.get("language") or ""
@@ -197,5 +205,5 @@ def check(path=None):
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
     if cmd == "check":
-        sys.exit(check())
-    sys.exit("usage: headlines.py check")
+        sys.exit(check(d1="--d1" in sys.argv[2:]))
+    sys.exit("usage: headlines.py check [--d1]")
