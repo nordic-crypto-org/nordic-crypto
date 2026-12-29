@@ -358,10 +358,77 @@ def run(root=ROOT, ids=None, dry=False, translate=None, log=print, workers=6, sa
     return results
 
 
+def run_d1(root=ROOT, ids=None, dry=False, translate=None, log=print, workers=6, sami=None, store=None):
+    from tools import d1_store
+    if store is None:
+        if d1_store.missing_remote():
+            log("story-translate --d1: D1 not configured, skipped")
+            return {}
+        store = d1_store.open_remote()
+    tdoc = load(os.path.join(root, "data", "title_i18n.json"), {"items": {}})
+    catalogue = tdoc.get("items") or {}
+    rows = store.query("SELECT id, payload FROM stories WHERE review_status=?", ["approved"])
+    stories = []
+    for r in rows:
+        it = json.loads(r["payload"])
+        if it.get("id") and not it.get("own_story") and (not ids or it["id"] in ids):
+            stories.append(it)
+    todo = [(i, plan(i, catalogue, {})) for i in stories]
+    todo = [(i, need) for i, need in todo if need]
+    n_texts = sum(len(f) for _, need in todo for f in need.values())
+    log(f"story-translate --d1: {len(todo)} of {len(stories)} approved D1 stories miss {n_texts} texts")
+    if dry or not todo:
+        return {}
+    if translate is None:
+        if not all(_endpoint()):
+            log("story-translate --d1: CF_AI_TOKEN or CF_ACCOUNT_ID not set, skipped")
+            return {}
+        translate, sami = call_model, sami or sami_mt.translate
+
+    results = {}
+    def one(pair):
+        item, need = pair
+        return item, translate_story(item, need, "", translate=translate, log=log, sami=sami)
+    with cf.ThreadPoolExecutor(max_workers=max(1, min(workers, len(todo)))) as pool:
+        for item, got in pool.map(one, todo):
+            if got:
+                results[item["id"]] = (item, got)
+    if not results:
+        return {}
+    now = d1_store.now_iso()
+    updated = 0
+    for sid, (item, got) in results.items():
+        title = (item.get("title") or "").strip()
+        summary = (item.get("summary") or "").strip()
+        ti = dict(item.get("title_i18n") or {})
+        si = dict(item.get("summary_i18n") or {})
+        for l, fields in got.items():
+            if "headline" in fields:
+                ti[l] = fields["headline"]
+            if "summary" in fields:
+                si[l] = fields["summary"]
+        if ti:
+            item["title_i18n"] = {l: ti[l] for l in LANGS if ti.get(l)}
+            item["title_i18n_source"] = title
+        if si:
+            item["summary_i18n"] = {l: si[l] for l in LANGS if si.get(l)}
+            item["summary_i18n_source"] = summary
+        store.execute(
+            "UPDATE stories SET payload=?, content_hash=?, updated_at=? WHERE id=?",
+            [d1_store.dumps(item), d1_store.digest(item), now, sid],
+        )
+        d1_store.audit(store, "story", sid, "translate", "story_translate", now, d1_store.dumps({"langs": len(got)}))
+        updated += 1
+    log(f"story-translate --d1: updated {updated} D1 stories")
+    return {sid: got for sid, (_, got) in results.items()}
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--d1", action="store_true")
     ap.add_argument("--id", action="append")
     ap.add_argument("--workers", type=int, default=6)
     a = ap.parse_args()
-    run(ids=set(a.id) if a.id else None, dry=a.dry_run, workers=a.workers, log=lambda m: print(m, flush=True))
+    fn = run_d1 if a.d1 else run
+    fn(ids=set(a.id) if a.id else None, dry=a.dry_run, workers=a.workers, log=lambda m: print(m, flush=True))
