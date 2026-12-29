@@ -26,11 +26,11 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import requests, feedparser
 # A request with no timeout waits forever. Every requests call in this process gets one,
 # including a Session that forgot to pass timeout=. urllib calls honour the socket default.
-socket.setdefaulttimeout(30)
+socket.setdefaulttimeout(20)
 _REAL_REQUEST = requests.sessions.Session.request
 def _request_with_timeout(self, method, url, **kwargs):
     if kwargs.get("timeout") is None:
-        kwargs["timeout"] = 25
+        kwargs["timeout"] = (8, 15)
     return _REAL_REQUEST(self, method, url, **kwargs)
 requests.sessions.Session.request = _request_with_timeout
 from bs4 import BeautifulSoup
@@ -93,26 +93,44 @@ def _pace(host):
     if wait > 0: time.sleep(wait)
     _last[host] = time.time()
 http_cache = load(P("state", "http_cache.json"), {})
+robots_cache = load(P("state", "robots_cache.json"), {})
+ROBOTS_TTL = 7 * 86400
+_host_failures = {}
+HOST_FAIL_LIMIT = 2
 def robots_ok(url):
     p = urllib.parse.urlparse(url); base = f"{p.scheme}://{p.netloc}"
     with _host_lock(p.netloc):
         with _io:
             rp = _robots.get(base)
         if rp is None:
-            _pace(p.netloc)
+            now = time.time()
+            with _io:
+                cached = robots_cache.get(base)
             rp = urllib.robotparser.RobotFileParser()
-            try:
-                r = requests.get(base + "/robots.txt", headers={"User-Agent": UA}, timeout=15)
-                # anchor.fm redirects to an HTML page on Spotify: not a robots file, so no rules.
-                plain = r.status_code == 200 and "html" not in r.headers.get("content-type", "")
-                rp.parse(r.text.splitlines() if plain else [])
-            except Exception: rp.parse([])
+            if isinstance(cached, dict) and now - float(cached.get("fetched", 0)) < ROBOTS_TTL:
+                rp.parse(cached.get("lines") or [])
+            else:
+                _pace(p.netloc)
+                lines = []
+                try:
+                    r = requests.get(base + "/robots.txt", headers={"User-Agent": UA}, timeout=(5, 8))
+                    plain = r.status_code == 200 and "html" not in r.headers.get("content-type", "")
+                    if plain:
+                        lines = r.text.splitlines()
+                except Exception:
+                    pass
+                rp.parse(lines)
+                with _io:
+                    robots_cache[base] = {"fetched": int(now), "lines": lines}
             with _io:
                 _robots[base] = rp
         return rp.can_fetch(UA, url)
 def get(url, conditional=True):
     host = urllib.parse.urlparse(url).netloc
     with _host_lock(host):
+        with _io:
+            if _host_failures.get(host, 0) >= HOST_FAIL_LIMIT:
+                raise requests.exceptions.ConnectionError(f"host {host} skipped after {HOST_FAIL_LIMIT} network failures")
         _pace(host)
         h = {"User-Agent": UA, "Accept": "application/rss+xml, application/xml, text/xml, text/html, */*"}
         with _io:
@@ -120,7 +138,14 @@ def get(url, conditional=True):
         if conditional and c.get("parsed"):
             if c.get("etag"): h["If-None-Match"] = c["etag"]
             if c.get("lm"): h["If-Modified-Since"] = c["lm"]
-        r = requests.get(url, headers=h, timeout=25)
+        try:
+            r = requests.get(url, headers=h, timeout=(8, 15))
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
+            with _io:
+                _host_failures[host] = _host_failures.get(host, 0) + 1
+            raise
+        with _io:
+            _host_failures.pop(host, None)
         return r
 def remember_response(url, response):
     """Store validators only after the body has been parsed.
@@ -146,6 +171,8 @@ def _reset_run_memo():
     """Forget this run's fetches. For tests."""
     with _memo_guard:
         _memo.clear(); _memo_locks.clear(); _feed_times.clear()
+    with _io:
+        _host_failures.clear()
 def listing_get(url):
     """``(status, text)`` for a sitemap or index URL, fetched once per run.
 
@@ -191,7 +218,7 @@ def follow_redirects(start, fetch, limit=PAGE_REDIRECTS):
         return last or body, None
     return last, "too many redirects"
 def _page_fetch(sess, url):
-    r = sess.get(url, timeout=25, allow_redirects=False)
+    r = sess.get(url, timeout=(8, 15), allow_redirects=False)
     return r.status_code, r.headers.get("Location") or "", r.text or ""
 def _html_session(host, consent):
     sess = requests.Session()
@@ -1163,7 +1190,7 @@ def main():
 
     # type manual and enabled false (for example undoqo-plebs) is researcher-only and is not requested.
     selected = [s for s in CFG["sources"] if news_source_fetched(s) and (not a.only or s["id"] in set(a.only.split(",")))]
-    workers = max(1, int(CFG.get("fetch_workers") or 6))
+    workers = max(1, int(CFG.get("fetch_workers") or 24))
     log(f"fetching {len(selected)} feeds with {workers} workers, {DELAY}s per host")
     if workers == 1 or len(selected) <= 1:
         for s in selected: ingest(s)
@@ -1210,7 +1237,7 @@ def main():
         log(f"article images ignored: {ignored_count()} seen in feeds or pages, {n_stripped} fields removed from news rows (URLs not stored)")
     news["items"].sort(key=lambda i: i["published"], reverse=True); news["updated"] = NOW.isoformat(timespec="seconds")
     save(P("data", "news.json"), news); save(P("state", "teasers.json"), teasers); save(P("queue", "review.json"), queue)
-    save(P("state", "source_status.json"), status); save(P("state", "http_cache.json"), http_cache); save(P("state", "html_seen.json"), seen_html); save(P("state", "html_lists.json"), html_lists)
+    save(P("state", "source_status.json"), status); save(P("state", "http_cache.json"), http_cache); save(P("state", "robots_cache.json"), robots_cache); save(P("state", "html_seen.json"), seen_html); save(P("state", "html_lists.json"), html_lists)
     by_c = {}
     for i in new: by_c[i["country"]] = by_c.get(i["country"], 0) + 1
     log(f"DONE: {len(new)} new stories {by_c}, {len(news['items'])} total, "

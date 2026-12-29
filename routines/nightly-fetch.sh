@@ -142,8 +142,12 @@ say "-- tip worker pull"
 run_out .venv/bin/python tipworker/pull.py || say "warning: tip worker pull failed"   # pending tips from Cloudflare D1 (needs CLOUDFLARE_API_TOKEN; skips otherwise) -> queue as pending, marked imported in D1
 say "-- reader tips"
 run_out .venv/bin/python tools/reader_tips.py || say "warning: reader_tips failed"   # pending tips from tipserver/tips.db (+ GitHub tip issues as fallback) -> queue as pending; never publishes
-say "-- preview build"
-run_out ./build.sh --preview || rc=1          # local review build in site/ (never published)
+if [[ "${NIGHTLY_SKIP_PREVIEW:-0}" == "1" ]]; then
+  say "-- preview build (skipped: NIGHTLY_SKIP_PREVIEW=1)"
+else
+  say "-- preview build"
+  run_out ./build.sh --preview || rc=1          # local review build in site/ (never published)
+fi
 say "-- queue"
 run_out .venv/bin/python -c "import json;q=json.load(open('queue/review.json'));print('awaiting editor:',len(q.get('items_needing_summary',[])),'stories,',len(q.get('events_pending',[])),'events')" || true
 printf '%s\n' "$health" >>"$log"
