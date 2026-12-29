@@ -1,9 +1,9 @@
 {
  "api_version": "1",
  "name": "Nordic Crypto",
- "generated_at": "2026-12-29T07:12:56+00:00",
+ "generated_at": "2026-12-29T07:47:58+00:00",
  "preview": false,
- "updated": "2026-12-29T07:08:38+00:00",
+ "updated": "2026-12-29T07:44:50+00:00",
  "language_note": "summary is English. summary_i18n holds nn, nb, sv, da, fi and is when that translation is published. Other site languages use the English summary until a translation exists. title is the source headline. title_en is our English headline when we wrote one. title_i18n holds nn, nb, sv, da, fi and is when that headline is not already the source headline. The site shows the page-language headline first and the source headline under it when they differ. Other site languages use title_en. source_logo is the outlet image when assets/img/logos/logos.json has a checked file for the source id (or its outlet, or a _source_alias). Null means show the source name as text. illustration is the licensed picture assigned to the story, with source, author, license and url. The site does not render it. It is never a photograph copied or hotlinked from another newspaper. image is this story's own illustration when one has been generated: url, width, height, alt, style and kind. The story page uses that url as the hero and as og:image, in every language. Null means the page keeps the Nordic Crypto brand image. The picture is not a newspaper photograph. primary_source is that outlet. primary_source_document is an editor-recorded original document (name and url), such as a regulator press release, and is separate from that outlet. also_covered_by lists every other outlet on the same event (outlet, outlet_name, url, title, published, lang, country, source_type, paywall, logo). sources is the primary plus those outlets. coverage.count is how many outlets, coverage.by_country and coverage.by_source_type (national, regional, official, international) are the counts and shares for the bars, including zeros. html_url is our page for the story. url on the item is the primary outlet. The site language list is /api/v1/languages.json.",
  "logo_note": "logo / source_logo is the outlet's logo (file_url is the original, SVG or WebP). logo_url (sources) and source_logo_url (news) are the same logo as a raster image, PNG or WebP, never SVG, for apps that cannot draw SVG. Logos are the publishers' own trademarks, shown only to identify the source of a headline. They are null until the editor has checked the logo.",
  "count": 182,
@@ -444,6 +444,66 @@
      "paywall": false,
      "primary": false,
      "logo": null
+    },
+    {
+     "outlet": "tv4.se",
+     "outlet_name": "TV4",
+     "url": "https://tv4.se/just-nu/6xoBCNuGaubR0pGeziLRma",
+     "title": "Efter kryptorånen – Polisen skickar varnings-sms",
+     "published": "2026-12-19T14:23:22+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": null
+    },
+    {
+     "outlet": "svd",
+     "outlet_name": "Svenska Dagbladet",
+     "url": "https://svd.se/a/dJmv8q/ny-vag-av-grova-kryptoran-i-sverige",
+     "title": "Ny våg av grova kryptorån i Sverige",
+     "published": "2026-12-18T06:30:21+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/svd.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Svenska_Dagbladet_wordmark.svg",
+      "author": null,
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Wikimedia Commons",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/svd.png"
+     }
+    },
+    {
+     "outlet": "jonkopings-posten",
+     "outlet_name": "Jönköpings Posten",
+     "url": "https://jp.se/jonkoping/polisen-om-kryptoranen-60-tal-gripna",
+     "title": "Polisen om kryptorånen: 60-tal gripna",
+     "published": "2026-12-17T14:08:56+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/jonkopings-posten.webp",
+      "source_url": "https://www.jp.se/apple-icon-v2.png",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/jonkopings-posten.webp"
+     }
     }
    ],
    "sources": [
@@ -812,26 +872,86 @@
      "paywall": false,
      "primary": false,
      "logo": null
+    },
+    {
+     "outlet": "tv4.se",
+     "outlet_name": "TV4",
+     "url": "https://tv4.se/just-nu/6xoBCNuGaubR0pGeziLRma",
+     "title": "Efter kryptorånen – Polisen skickar varnings-sms",
+     "published": "2026-12-19T14:23:22+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": null
+    },
+    {
+     "outlet": "svd",
+     "outlet_name": "Svenska Dagbladet",
+     "url": "https://svd.se/a/dJmv8q/ny-vag-av-grova-kryptoran-i-sverige",
+     "title": "Ny våg av grova kryptorån i Sverige",
+     "published": "2026-12-18T06:30:21+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/svd.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Svenska_Dagbladet_wordmark.svg",
+      "author": null,
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Wikimedia Commons",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/svd.png"
+     }
+    },
+    {
+     "outlet": "jonkopings-posten",
+     "outlet_name": "Jönköpings Posten",
+     "url": "https://jp.se/jonkoping/polisen-om-kryptoranen-60-tal-gripna",
+     "title": "Polisen om kryptorånen: 60-tal gripna",
+     "published": "2026-12-17T14:08:56+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/jonkopings-posten.webp",
+      "source_url": "https://www.jp.se/apple-icon-v2.png",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/jonkopings-posten.webp"
+     }
     }
    ],
    "coverage": {
-    "count": 21,
+    "count": 24,
     "by_country": [
      {
       "country": "SE",
-      "count": 20,
-      "share": 0.9524
+      "count": 23,
+      "share": 0.9583
      },
      {
       "country": "DK",
       "count": 1,
-      "share": 0.0476
+      "share": 0.0417
      }
     ],
     "by_source_type": [
      {
       "type": "national",
-      "count": 21,
+      "count": 24,
       "share": 1.0
      },
      {
@@ -1199,6 +1319,29 @@
       "credit": "Wikimedia Commons",
       "raster_url": "https://nordiccrypto.no/assets/img/logos/yle.png"
      }
+    },
+    {
+     "outlet": "satakunnan-kansa-lansi-suomi",
+     "outlet_name": "Satakunnan Kansa Länsi-Suomi",
+     "url": "https://satakunnankansa.fi/talous/art-2000012482781.html",
+     "title": "Verottajan haaviin jää jatkossa aiempaa enemmän kryptotuloja – nämä asiat muuttuvat verotuksessa",
+     "published": "2026-12-16T08:09:00+00:00",
+     "lang": "Finnish",
+     "language_code": "fi",
+     "country": "FI",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/satakunnan-kansa-lansi-suomi.svg",
+      "source_url": "https://www.satakunnankansa.fi/_next/static/media/sk-favicon.7f550fa8.svg",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/satakunnan-kansa-lansi-suomi.png"
+     }
     }
    ],
    "sources": [
@@ -1307,22 +1450,45 @@
       "credit": "Wikimedia Commons",
       "raster_url": "https://nordiccrypto.no/assets/img/logos/yle.png"
      }
+    },
+    {
+     "outlet": "satakunnan-kansa-lansi-suomi",
+     "outlet_name": "Satakunnan Kansa Länsi-Suomi",
+     "url": "https://satakunnankansa.fi/talous/art-2000012482781.html",
+     "title": "Verottajan haaviin jää jatkossa aiempaa enemmän kryptotuloja – nämä asiat muuttuvat verotuksessa",
+     "published": "2026-12-16T08:09:00+00:00",
+     "lang": "Finnish",
+     "language_code": "fi",
+     "country": "FI",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/satakunnan-kansa-lansi-suomi.svg",
+      "source_url": "https://www.satakunnankansa.fi/_next/static/media/sk-favicon.7f550fa8.svg",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/satakunnan-kansa-lansi-suomi.png"
+     }
     }
    ],
    "coverage": {
-    "count": 5,
+    "count": 6,
     "by_country": [
      {
       "country": "FI",
-      "count": 5,
+      "count": 6,
       "share": 1.0
      }
     ],
     "by_source_type": [
      {
       "type": "national",
-      "count": 4,
-      "share": 0.8
+      "count": 5,
+      "share": 0.8333
      },
      {
       "type": "regional",
@@ -1332,7 +1498,7 @@
      {
       "type": "official",
       "count": 1,
-      "share": 0.2
+      "share": 0.1667
      },
      {
       "type": "international",
@@ -1632,7 +1798,31 @@
     }
    },
    "primary_source_document": null,
-   "also_covered_by": [],
+   "also_covered_by": [
+    {
+     "outlet": "sandefjords-blad",
+     "outlet_name": "Sandefjords Blad",
+     "url": "https://sb.no/forsok-pa-kryptoran-i-sandefjord-store-morketall/s/80-73-54083",
+     "title": "Forsøk på kryptoran i Sandefjord: – Store mørketall",
+     "published": "2026-12-09T08:14:23+00:00",
+     "lang": "Norwegian",
+     "language_code": "no",
+     "country": "NO",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/sandefjords-blad.webp",
+      "source_url": "https://r.acdn.no/local/v3/publications/www.sb.no/gfx/square_logo.jpg",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/sandefjords-blad.webp"
+     }
+    }
+   ],
    "sources": [
     {
      "outlet": "nrk",
@@ -1656,21 +1846,44 @@
       "credit": "Wikimedia Commons",
       "raster_url": "https://nordiccrypto.no/assets/img/logos/nrk.png"
      }
+    },
+    {
+     "outlet": "sandefjords-blad",
+     "outlet_name": "Sandefjords Blad",
+     "url": "https://sb.no/forsok-pa-kryptoran-i-sandefjord-store-morketall/s/80-73-54083",
+     "title": "Forsøk på kryptoran i Sandefjord: – Store mørketall",
+     "published": "2026-12-09T08:14:23+00:00",
+     "lang": "Norwegian",
+     "language_code": "no",
+     "country": "NO",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/sandefjords-blad.webp",
+      "source_url": "https://r.acdn.no/local/v3/publications/www.sb.no/gfx/square_logo.jpg",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/sandefjords-blad.webp"
+     }
     }
    ],
    "coverage": {
-    "count": 1,
+    "count": 2,
     "by_country": [
      {
       "country": "NO",
-      "count": 1,
+      "count": 2,
       "share": 1.0
      }
     ],
     "by_source_type": [
      {
       "type": "national",
-      "count": 1,
+      "count": 2,
       "share": 1.0
      },
      {
@@ -2077,6 +2290,30 @@
      "paywall": true,
      "primary": false,
      "logo": null
+    },
+    {
+     "outlet": "kaupr",
+     "outlet_name": "Kaupr",
+     "url": "https://kaupr.io/nyheter/h100-taper-928-bitcoin-i-deribit-uro",
+     "title": "H100 taper 92,8 bitcoin i Deribit-uro",
+     "published": "2026-12-07",
+     "lang": "Norwegian",
+     "language_code": "no",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/kaupr.webp",
+      "source_url": "https://cdn.prod.website-files.com/668a402c429f7e0ef24db439/66a0f51df4856269e52da020_Kaupr%20Logo.jpg",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/kaupr.webp"
+     },
+     "source_note": "Kaupr is a news source only. Nordic Crypto does not treat Kaupr as a sponsor."
     }
    ],
    "sources": [
@@ -2130,26 +2367,50 @@
      "paywall": true,
      "primary": false,
      "logo": null
+    },
+    {
+     "outlet": "kaupr",
+     "outlet_name": "Kaupr",
+     "url": "https://kaupr.io/nyheter/h100-taper-928-bitcoin-i-deribit-uro",
+     "title": "H100 taper 92,8 bitcoin i Deribit-uro",
+     "published": "2026-12-07",
+     "lang": "Norwegian",
+     "language_code": "no",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/kaupr.webp",
+      "source_url": "https://cdn.prod.website-files.com/668a402c429f7e0ef24db439/66a0f51df4856269e52da020_Kaupr%20Logo.jpg",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/kaupr.webp"
+     },
+     "source_note": "Kaupr is a news source only. Nordic Crypto does not treat Kaupr as a sponsor."
     }
    ],
    "coverage": {
-    "count": 3,
+    "count": 4,
     "by_country": [
      {
       "country": "NO",
       "count": 1,
-      "share": 0.3333
+      "share": 0.25
      },
      {
       "country": "SE",
-      "count": 2,
-      "share": 0.6667
+      "count": 3,
+      "share": 0.75
      }
     ],
     "by_source_type": [
      {
       "type": "national",
-      "count": 3,
+      "count": 4,
       "share": 1.0
      },
      {
@@ -6054,6 +6315,20 @@
       "raster_url": "https://nordiccrypto.no/assets/img/logos/kaupr.webp"
      },
      "source_note": "Kaupr is a news source only. Nordic Crypto does not treat Kaupr as a sponsor."
+    },
+    {
+     "outlet": "di",
+     "outlet_name": "Dagens industri",
+     "url": "https://di.se/live/bitcoinbolagets-vinst-100-000-kronor",
+     "title": "Bitcoinbolagets vinst: 100.000 kronor",
+     "published": "2026-11-26T06:22:10+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": null
     }
    ],
    "sources": [
@@ -6094,21 +6369,35 @@
       "raster_url": "https://nordiccrypto.no/assets/img/logos/kaupr.webp"
      },
      "source_note": "Kaupr is a news source only. Nordic Crypto does not treat Kaupr as a sponsor."
+    },
+    {
+     "outlet": "di",
+     "outlet_name": "Dagens industri",
+     "url": "https://di.se/live/bitcoinbolagets-vinst-100-000-kronor",
+     "title": "Bitcoinbolagets vinst: 100.000 kronor",
+     "published": "2026-11-26T06:22:10+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": null
     }
    ],
    "coverage": {
-    "count": 2,
+    "count": 3,
     "by_country": [
      {
       "country": "SE",
-      "count": 2,
+      "count": 3,
       "share": 1.0
      }
     ],
     "by_source_type": [
      {
       "type": "national",
-      "count": 2,
+      "count": 3,
       "share": 1.0
      },
      {
@@ -8083,6 +8372,43 @@
      "paywall": false,
      "primary": false,
      "logo": null
+    },
+    {
+     "outlet": "sandefjords-blad",
+     "outlet_name": "Sandefjords Blad",
+     "url": "https://sb.no/skatteetaten-avslorer-kryptotallene-for-vestfold/s/80-73-46041",
+     "title": "Sandefjord topper liste: Eier verdier for over 260 millioner kroner",
+     "published": "2026-11-23T05:43:08+00:00",
+     "lang": "Norwegian",
+     "language_code": "no",
+     "country": "NO",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/sandefjords-blad.webp",
+      "source_url": "https://r.acdn.no/local/v3/publications/www.sb.no/gfx/square_logo.jpg",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/sandefjords-blad.webp"
+     }
+    },
+    {
+     "outlet": "adressa",
+     "outlet_name": "Adresseavisen",
+     "url": "https://adressa.no/mn24/i/lMA0yM/troendere-har-meldt-inn-krypto-for-milliarder-staar-foran-et-stort-skifte",
+     "title": "Sjekk den trønderske krypto-toppen",
+     "published": "2026-11-22T05:00:00+00:00",
+     "lang": "Norwegian",
+     "language_code": "no",
+     "country": "NO",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": null
     }
    ],
    "sources": [
@@ -8859,22 +9185,59 @@
      "paywall": false,
      "primary": false,
      "logo": null
+    },
+    {
+     "outlet": "sandefjords-blad",
+     "outlet_name": "Sandefjords Blad",
+     "url": "https://sb.no/skatteetaten-avslorer-kryptotallene-for-vestfold/s/80-73-46041",
+     "title": "Sandefjord topper liste: Eier verdier for over 260 millioner kroner",
+     "published": "2026-11-23T05:43:08+00:00",
+     "lang": "Norwegian",
+     "language_code": "no",
+     "country": "NO",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/sandefjords-blad.webp",
+      "source_url": "https://r.acdn.no/local/v3/publications/www.sb.no/gfx/square_logo.jpg",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/sandefjords-blad.webp"
+     }
+    },
+    {
+     "outlet": "adressa",
+     "outlet_name": "Adresseavisen",
+     "url": "https://adressa.no/mn24/i/lMA0yM/troendere-har-meldt-inn-krypto-for-milliarder-staar-foran-et-stort-skifte",
+     "title": "Sjekk den trønderske krypto-toppen",
+     "published": "2026-11-22T05:00:00+00:00",
+     "lang": "Norwegian",
+     "language_code": "no",
+     "country": "NO",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": null
     }
    ],
    "coverage": {
-    "count": 36,
+    "count": 38,
     "by_country": [
      {
       "country": "NO",
-      "count": 36,
+      "count": 38,
       "share": 1.0
      }
     ],
     "by_source_type": [
      {
       "type": "national",
-      "count": 35,
-      "share": 0.9722
+      "count": 37,
+      "share": 0.9737
      },
      {
       "type": "regional",
@@ -8884,7 +9247,7 @@
      {
       "type": "official",
       "count": 1,
-      "share": 0.0278
+      "share": 0.0263
      },
      {
       "type": "international",
@@ -9573,6 +9936,66 @@
       "credit": "Official website",
       "raster_url": "https://nordiccrypto.no/assets/img/logos/jonkopings-posten.webp"
      }
+    },
+    {
+     "outlet": "jonkopings-posten",
+     "outlet_name": "Jönköpings Posten",
+     "url": "https://jp.se/jonkoping/man-fran-stockholm-haktade-for-kryptoranet-verkar-vara-en-trend-just-nu",
+     "title": "Män från Stockholm häktade för kryptorånet: ”Verkar vara en trend just nu”",
+     "published": "2026-12-17T14:08:01+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/jonkopings-posten.webp",
+      "source_url": "https://www.jp.se/apple-icon-v2.png",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/jonkopings-posten.webp"
+     }
+    },
+    {
+     "outlet": "svt",
+     "outlet_name": "SVT Nyheter",
+     "url": "https://svt.se/nyheter/lokalt/jonkoping/ytterligare-tva-gripna-for-kryptoranet-i-tenhult",
+     "title": "Ytterligare två gripna för kryptorånet i Tenhult",
+     "published": "2026-12-16T09:12:22+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": null
+    },
+    {
+     "outlet": "aftonbladet",
+     "outlet_name": "Aftonbladet",
+     "url": "https://aftonbladet.se/nyheter/a/nLaM1Q/ranades-pa-kryptovaluta-av-inbrottstjuvar",
+     "title": "Rånades på kryptovaluta av inbrottstjuvar",
+     "published": "2026-11-18T07:25:54+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/aftonbladet.svg",
+      "source_url": "https://cdn.aftonbladet.se/logotypes/v2/web/header/logo-aftonbladet-default.svg",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/aftonbladet.png"
+     }
     }
    ],
    "sources": [
@@ -9802,21 +10225,81 @@
       "credit": "Official website",
       "raster_url": "https://nordiccrypto.no/assets/img/logos/jonkopings-posten.webp"
      }
+    },
+    {
+     "outlet": "jonkopings-posten",
+     "outlet_name": "Jönköpings Posten",
+     "url": "https://jp.se/jonkoping/man-fran-stockholm-haktade-for-kryptoranet-verkar-vara-en-trend-just-nu",
+     "title": "Män från Stockholm häktade för kryptorånet: ”Verkar vara en trend just nu”",
+     "published": "2026-12-17T14:08:01+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/jonkopings-posten.webp",
+      "source_url": "https://www.jp.se/apple-icon-v2.png",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/jonkopings-posten.webp"
+     }
+    },
+    {
+     "outlet": "svt",
+     "outlet_name": "SVT Nyheter",
+     "url": "https://svt.se/nyheter/lokalt/jonkoping/ytterligare-tva-gripna-for-kryptoranet-i-tenhult",
+     "title": "Ytterligare två gripna för kryptorånet i Tenhult",
+     "published": "2026-12-16T09:12:22+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": null
+    },
+    {
+     "outlet": "aftonbladet",
+     "outlet_name": "Aftonbladet",
+     "url": "https://aftonbladet.se/nyheter/a/nLaM1Q/ranades-pa-kryptovaluta-av-inbrottstjuvar",
+     "title": "Rånades på kryptovaluta av inbrottstjuvar",
+     "published": "2026-11-18T07:25:54+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/aftonbladet.svg",
+      "source_url": "https://cdn.aftonbladet.se/logotypes/v2/web/header/logo-aftonbladet-default.svg",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/aftonbladet.png"
+     }
     }
    ],
    "coverage": {
-    "count": 13,
+    "count": 16,
     "by_country": [
      {
       "country": "SE",
-      "count": 13,
+      "count": 16,
       "share": 1.0
      }
     ],
     "by_source_type": [
      {
       "type": "national",
-      "count": 13,
+      "count": 16,
       "share": 1.0
      },
      {
@@ -12398,6 +12881,29 @@
       "credit": "Official website",
       "raster_url": "https://nordiccrypto.no/assets/img/logos/realtid.png"
      }
+    },
+    {
+     "outlet": "helsingborgs-dagblad",
+     "outlet_name": "Helsingborgs dagblad",
+     "url": "https://hd.se/ekonomi/delar-av-jattestolden-beslagtagen",
+     "title": "Delar av jättestölden beslagtagen",
+     "published": "2026-11-13T05:37:00+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/helsingborgs-dagblad.webp",
+      "source_url": "https://www.hd.se/apple-icon-v2.png",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/helsingborgs-dagblad.webp"
+     }
     }
    ],
    "sources": [
@@ -12672,31 +13178,54 @@
       "credit": "Official website",
       "raster_url": "https://nordiccrypto.no/assets/img/logos/realtid.png"
      }
+    },
+    {
+     "outlet": "helsingborgs-dagblad",
+     "outlet_name": "Helsingborgs dagblad",
+     "url": "https://hd.se/ekonomi/delar-av-jattestolden-beslagtagen",
+     "title": "Delar av jättestölden beslagtagen",
+     "published": "2026-11-13T05:37:00+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/helsingborgs-dagblad.webp",
+      "source_url": "https://www.hd.se/apple-icon-v2.png",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/helsingborgs-dagblad.webp"
+     }
     }
    ],
    "coverage": {
-    "count": 13,
+    "count": 14,
     "by_country": [
      {
       "country": "NO",
       "count": 7,
-      "share": 0.5385
+      "share": 0.5
      },
      {
       "country": "SE",
-      "count": 3,
-      "share": 0.2308
+      "count": 4,
+      "share": 0.2857
      },
      {
       "country": "DK",
       "count": 3,
-      "share": 0.2308
+      "share": 0.2143
      }
     ],
     "by_source_type": [
      {
       "type": "national",
-      "count": 13,
+      "count": 14,
       "share": 1.0
      },
      {
@@ -17684,6 +18213,20 @@
       "credit": "Official website",
       "raster_url": "https://nordiccrypto.no/assets/img/logos/dagsavisen.png"
      }
+    },
+    {
+     "outlet": "mtvuutiset.fi",
+     "outlet_name": "MTV Uutiset",
+     "url": "https://mtvuutiset.fi/artikkeli/pohjois-korea-kiistaa-fbi-n-syytokset-kryptovaluuttavarkaudesta/9415410",
+     "title": "Pohjois-Korea kiistää FBI:n syytökset kryptovaluuttavarkaudesta",
+     "published": "2026-11-03T03:55:22+00:00",
+     "lang": "Finnish",
+     "language_code": "fi",
+     "country": "FI",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": null
     }
    ],
    "sources": [
@@ -17852,21 +18395,40 @@
       "credit": "Official website",
       "raster_url": "https://nordiccrypto.no/assets/img/logos/dagsavisen.png"
      }
+    },
+    {
+     "outlet": "mtvuutiset.fi",
+     "outlet_name": "MTV Uutiset",
+     "url": "https://mtvuutiset.fi/artikkeli/pohjois-korea-kiistaa-fbi-n-syytokset-kryptovaluuttavarkaudesta/9415410",
+     "title": "Pohjois-Korea kiistää FBI:n syytökset kryptovaluuttavarkaudesta",
+     "published": "2026-11-03T03:55:22+00:00",
+     "lang": "Finnish",
+     "language_code": "fi",
+     "country": "FI",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": null
     }
    ],
    "coverage": {
-    "count": 8,
+    "count": 9,
     "by_country": [
      {
       "country": "NO",
       "count": 8,
-      "share": 1.0
+      "share": 0.8889
+     },
+     {
+      "country": "FI",
+      "count": 1,
+      "share": 0.1111
      }
     ],
     "by_source_type": [
      {
       "type": "national",
-      "count": 8,
+      "count": 9,
       "share": 1.0
      },
      {
@@ -18707,6 +19269,29 @@
      "paywall": true,
      "primary": false,
      "logo": null
+    },
+    {
+     "outlet": "b-t",
+     "outlet_name": "B.T.",
+     "url": "https://bt.dk/udland/kryptoboers-vil-genoptage-udbetalinger-efter-hackerangreb",
+     "title": "Kryptobørs vil genoptage udbetalinger efter hackerangreb",
+     "published": "2026-11-01T06:36:45+00:00",
+     "lang": "Danish",
+     "language_code": "da",
+     "country": "DK",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/b-t.webp",
+      "source_url": "https://www.bt.dk/brands/bt/icon-192x192.png",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/b-t.webp"
+     }
     }
    ],
    "sources": [
@@ -18955,36 +19540,59 @@
      "paywall": true,
      "primary": false,
      "logo": null
+    },
+    {
+     "outlet": "b-t",
+     "outlet_name": "B.T.",
+     "url": "https://bt.dk/udland/kryptoboers-vil-genoptage-udbetalinger-efter-hackerangreb",
+     "title": "Kryptobørs vil genoptage udbetalinger efter hackerangreb",
+     "published": "2026-11-01T06:36:45+00:00",
+     "lang": "Danish",
+     "language_code": "da",
+     "country": "DK",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/b-t.webp",
+      "source_url": "https://www.bt.dk/brands/bt/icon-192x192.png",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/b-t.webp"
+     }
     }
    ],
    "coverage": {
-    "count": 13,
+    "count": 14,
     "by_country": [
      {
       "country": "NO",
       "count": 8,
-      "share": 0.6154
+      "share": 0.5714
      },
      {
       "country": "SE",
       "count": 3,
-      "share": 0.2308
+      "share": 0.2143
      },
      {
       "country": "DK",
-      "count": 1,
-      "share": 0.0769
+      "count": 2,
+      "share": 0.1429
      },
      {
       "country": "IS",
       "count": 1,
-      "share": 0.0769
+      "share": 0.0714
      }
     ],
     "by_source_type": [
      {
       "type": "national",
-      "count": 13,
+      "count": 14,
       "share": 1.0
      },
      {
@@ -19419,6 +20027,20 @@
       "credit": "Wikimedia Commons",
       "raster_url": "https://nordiccrypto.no/assets/img/logos/nrk.png"
      }
+    },
+    {
+     "outlet": "nyheter24.se",
+     "outlet_name": "Nyheter24",
+     "url": "https://nyheter24.se/nyheter/ekonomi/1526715-kryptoborsen-efter-stolden-90-procent-aterbetalat",
+     "title": "Kryptobörsen efter stölden: 90 procent återbetalat",
+     "published": "2026-10-31T17:16:02+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": null
     }
    ],
    "sources": [
@@ -19592,31 +20214,45 @@
       "credit": "Wikimedia Commons",
       "raster_url": "https://nordiccrypto.no/assets/img/logos/nrk.png"
      }
+    },
+    {
+     "outlet": "nyheter24.se",
+     "outlet_name": "Nyheter24",
+     "url": "https://nyheter24.se/nyheter/ekonomi/1526715-kryptoborsen-efter-stolden-90-procent-aterbetalat",
+     "title": "Kryptobörsen efter stölden: 90 procent återbetalat",
+     "published": "2026-10-31T17:16:02+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": null
     }
    ],
    "coverage": {
-    "count": 9,
+    "count": 10,
     "by_country": [
      {
       "country": "NO",
       "count": 3,
-      "share": 0.3333
+      "share": 0.3
      },
      {
       "country": "SE",
-      "count": 3,
-      "share": 0.3333
+      "count": 4,
+      "share": 0.4
      },
      {
       "country": "DK",
       "count": 3,
-      "share": 0.3333
+      "share": 0.3
      }
     ],
     "by_source_type": [
      {
       "type": "national",
-      "count": 9,
+      "count": 10,
       "share": 1.0
      },
      {
@@ -20248,6 +20884,66 @@
       "credit": "Wikimedia Commons",
       "raster_url": "https://nordiccrypto.no/assets/img/logos/dr-penge.png"
      }
+    },
+    {
+     "outlet": "avisen.dk",
+     "outlet_name": "Avisen.dk",
+     "url": "https://avisen.dk/fbi-peger-paa-nordkorea-efter-milliardtyveri-fra-kry_844850.aspx",
+     "title": "FBI peger på Nordkorea efter milliardtyveri fra kryptobørsen Binance",
+     "published": "2026-11-02T13:58:11+00:00",
+     "lang": "Danish",
+     "language_code": "da",
+     "country": "DK",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/avisen-dk.webp",
+      "source_url": "https://www.avisen.dk/apple-touch-icon.png",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/avisen-dk.webp"
+     }
+    },
+    {
+     "outlet": "svd",
+     "outlet_name": "Svenska Dagbladet",
+     "url": "https://svd.se/a/wA9Gmd/senaste-nytt?pinnedEntry=79267",
+     "title": "Nordkorea pekas ut för kryptostöld",
+     "published": "2026-11-01T05:23:51+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/svd.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Svenska_Dagbladet_wordmark.svg",
+      "author": null,
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Wikimedia Commons",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/svd.png"
+     }
+    },
+    {
+     "outlet": "tidende.dk",
+     "outlet_name": "Tidende",
+     "url": "https://tidende.dk/ind-og-udland/udland/fbi-gruppe-fra-nordkorea-stod-bag-kryptotyveri-i-milliardklassen/408369",
+     "title": "FBI: Gruppe fra Nordkorea stod bag kryptotyveri i milliardklassen",
+     "published": "2026-10-31T23:39:00+00:00",
+     "lang": "Danish",
+     "language_code": "da",
+     "country": "DK",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": null
     }
    ],
    "sources": [
@@ -20781,41 +21477,101 @@
       "credit": "Wikimedia Commons",
       "raster_url": "https://nordiccrypto.no/assets/img/logos/dr-penge.png"
      }
+    },
+    {
+     "outlet": "avisen.dk",
+     "outlet_name": "Avisen.dk",
+     "url": "https://avisen.dk/fbi-peger-paa-nordkorea-efter-milliardtyveri-fra-kry_844850.aspx",
+     "title": "FBI peger på Nordkorea efter milliardtyveri fra kryptobørsen Binance",
+     "published": "2026-11-02T13:58:11+00:00",
+     "lang": "Danish",
+     "language_code": "da",
+     "country": "DK",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/avisen-dk.webp",
+      "source_url": "https://www.avisen.dk/apple-touch-icon.png",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/avisen-dk.webp"
+     }
+    },
+    {
+     "outlet": "svd",
+     "outlet_name": "Svenska Dagbladet",
+     "url": "https://svd.se/a/wA9Gmd/senaste-nytt?pinnedEntry=79267",
+     "title": "Nordkorea pekas ut för kryptostöld",
+     "published": "2026-11-01T05:23:51+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/svd.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Svenska_Dagbladet_wordmark.svg",
+      "author": null,
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Wikimedia Commons",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/svd.png"
+     }
+    },
+    {
+     "outlet": "tidende.dk",
+     "outlet_name": "Tidende",
+     "url": "https://tidende.dk/ind-og-udland/udland/fbi-gruppe-fra-nordkorea-stod-bag-kryptotyveri-i-milliardklassen/408369",
+     "title": "FBI: Gruppe fra Nordkorea stod bag kryptotyveri i milliardklassen",
+     "published": "2026-10-31T23:39:00+00:00",
+     "lang": "Danish",
+     "language_code": "da",
+     "country": "DK",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": null
     }
    ],
    "coverage": {
-    "count": 27,
+    "count": 30,
     "by_country": [
      {
       "country": "NO",
       "count": 7,
-      "share": 0.2593
+      "share": 0.2333
      },
      {
       "country": "SE",
-      "count": 8,
-      "share": 0.2963
+      "count": 9,
+      "share": 0.3
      },
      {
       "country": "DK",
-      "count": 4,
-      "share": 0.1481
+      "count": 6,
+      "share": 0.2
      },
      {
       "country": "FI",
       "count": 6,
-      "share": 0.2222
+      "share": 0.2
      },
      {
       "country": "IS",
       "count": 2,
-      "share": 0.0741
+      "share": 0.0667
      }
     ],
     "by_source_type": [
      {
       "type": "national",
-      "count": 27,
+      "count": 30,
       "share": 1.0
      },
      {
@@ -22612,6 +23368,224 @@
       "credit": "Wikimedia Commons",
       "raster_url": "https://nordiccrypto.no/assets/img/logos/politiken.png"
      }
+    },
+    {
+     "outlet": "aamulehti",
+     "outlet_name": "Aamulehti",
+     "url": "https://aamulehti.fi/talous/art-2000012380490.html",
+     "title": "Kryptopörssistä kaapattiin 6,3 miljardia dollaria – nyt pörssi aikoo korvata viedyt varat",
+     "published": "2026-11-01T06:06:00+00:00",
+     "lang": "Finnish",
+     "language_code": "fi",
+     "country": "FI",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/aamulehti.svg",
+      "source_url": "https://www.aamulehti.fi/_next/static/media/al-favicon.055888ec.svg",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/aamulehti.png"
+     }
+    },
+    {
+     "outlet": "finanstid.se",
+     "outlet_name": "finanstid",
+     "url": "https://finanstid.se/binance-hackat-63-miljarder-dollar",
+     "title": "Binance hackat på 6,3 miljarder dollar – största kryptostölden någonsin",
+     "published": "2026-10-30T13:15:09+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": null
+    },
+    {
+     "outlet": "di",
+     "outlet_name": "Dagens industri",
+     "url": "https://di.se/ditv/morgonkoll/morgonkoll-cyberattack-mot-kryptoborsen-binance",
+     "title": "Morgonkoll: Cyberattack mot kryptobörsen Binance",
+     "published": "2026-10-30T07:08:18+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": null
+    },
+    {
+     "outlet": "realtid",
+     "outlet_name": "Realtid",
+     "url": "https://realtid.se/bors-finans/bank-fintech/utreder-attack-mot-binance-handeln-stoppas",
+     "title": "Utreder attack mot Binance – handeln stoppas",
+     "published": "2026-10-30T07:00:06+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/realtid.svg",
+      "source_url": "https://www.realtid.se/_next/static/media/logo.1b3426b7.svg",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/realtid.png"
+     }
+    },
+    {
+     "outlet": "mbl",
+     "outlet_name": "mbl.is",
+     "url": "https://mbl.is/frettir/erlent/2026/10/30/tolvuaras_a_staerstu_rafmyntakaupholl_heims",
+     "title": "Tölvuárás á stærstu rafmyntakauphöll heims",
+     "published": "2026-10-30T06:52:23+00:00",
+     "lang": "Icelandic",
+     "language_code": "is",
+     "country": "IS",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": null
+    },
+    {
+     "outlet": "aamulehti",
+     "outlet_name": "Aamulehti",
+     "url": "https://aamulehti.fi/talous/art-2000012376893.html",
+     "title": "Kryptomarkkinat järkkyvät: Maailman suurin krypto­pörssi saatettiin hakkeroida",
+     "published": "2026-10-30T04:28:00+00:00",
+     "lang": "Finnish",
+     "language_code": "fi",
+     "country": "FI",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/aamulehti.svg",
+      "source_url": "https://www.aamulehti.fi/_next/static/media/al-favicon.055888ec.svg",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/aamulehti.png"
+     }
+    },
+    {
+     "outlet": "ruv",
+     "outlet_name": "RÚV",
+     "url": "https://ruv.is/frettir/erlent/2026-10-30-milljordum-stolid-i-tolvuaras-a-rafmyntakaupholl-491277",
+     "title": "Milljörðum stolið í tölvuárás á rafmyntakauphöll",
+     "published": "2026-10-30T04:25:36+00:00",
+     "lang": "Icelandic",
+     "language_code": "is",
+     "country": "IS",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/ruv.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:R%C3%9AV_ohf_2019_logo.svg",
+      "author": "RÚV",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Wikimedia Commons",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/ruv.png"
+     }
+    },
+    {
+     "outlet": "yle",
+     "outlet_name": "Yle Uutiset",
+     "url": "https://yle.fi/a/7-10107836?origin=rss",
+     "title": "Miljardbelopp stulet i misstänkt dataintrång hos kryptovalutabörsen Binance",
+     "published": "2026-10-30T03:56:02+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "FI",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/yle.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Yle_Uutiset_Logo_2024.svg",
+      "author": "Yleisradio",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Wikimedia Commons",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/yle.png"
+     }
+    },
+    {
+     "outlet": "dn",
+     "outlet_name": "Dagens Næringsliv",
+     "url": "https://dn.no/utenriks/binance/kryptovaluta/hacking/historiens-storste-kryptotyveri-bekreftes-60-mrd-pa-avveier/2-1-2066534",
+     "title": "Historiens største kryptotyveri bekreftes – 60 mrd. på avveier",
+     "published": "2026-10-30T01:44:33+00:00",
+     "lang": "Norwegian",
+     "language_code": "no",
+     "country": "NO",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/dn.webp",
+      "source_url": "https://stc.dngroup.com/cpp/dn/icons/apple-icon-57x57.png",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/dn.webp"
+     }
+    },
+    {
+     "outlet": "tv4.se",
+     "outlet_name": "TV4",
+     "url": "https://tv4.se/artikel/tt-261030-bitcoin1-fc560431/utreder-attack-mot-kryptobors-stoppar-handel",
+     "title": "Utreder attack mot kryptobörs – stoppar handel",
+     "published": "2026-10-30T00:29:31+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": null
+    },
+    {
+     "outlet": "kaupr",
+     "outlet_name": "Kaupr",
+     "url": "https://kaupr.io/nyheter/dette-er-status-i-binance-hacket",
+     "title": "Dette er status i Binance-hacket",
+     "published": "2026-10-30",
+     "lang": "Norwegian",
+     "language_code": "no",
+     "country": "NO",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/kaupr.webp",
+      "source_url": "https://cdn.prod.website-files.com/668a402c429f7e0ef24db439/66a0f51df4856269e52da020_Kaupr%20Logo.jpg",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/kaupr.webp"
+     },
+     "source_note": "Kaupr is a news source only. Nordic Crypto does not treat Kaupr as a sponsor."
     }
    ],
    "sources": [
@@ -23734,41 +24708,259 @@
       "credit": "Wikimedia Commons",
       "raster_url": "https://nordiccrypto.no/assets/img/logos/politiken.png"
      }
+    },
+    {
+     "outlet": "aamulehti",
+     "outlet_name": "Aamulehti",
+     "url": "https://aamulehti.fi/talous/art-2000012380490.html",
+     "title": "Kryptopörssistä kaapattiin 6,3 miljardia dollaria – nyt pörssi aikoo korvata viedyt varat",
+     "published": "2026-11-01T06:06:00+00:00",
+     "lang": "Finnish",
+     "language_code": "fi",
+     "country": "FI",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/aamulehti.svg",
+      "source_url": "https://www.aamulehti.fi/_next/static/media/al-favicon.055888ec.svg",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/aamulehti.png"
+     }
+    },
+    {
+     "outlet": "finanstid.se",
+     "outlet_name": "finanstid",
+     "url": "https://finanstid.se/binance-hackat-63-miljarder-dollar",
+     "title": "Binance hackat på 6,3 miljarder dollar – största kryptostölden någonsin",
+     "published": "2026-10-30T13:15:09+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": null
+    },
+    {
+     "outlet": "di",
+     "outlet_name": "Dagens industri",
+     "url": "https://di.se/ditv/morgonkoll/morgonkoll-cyberattack-mot-kryptoborsen-binance",
+     "title": "Morgonkoll: Cyberattack mot kryptobörsen Binance",
+     "published": "2026-10-30T07:08:18+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": null
+    },
+    {
+     "outlet": "realtid",
+     "outlet_name": "Realtid",
+     "url": "https://realtid.se/bors-finans/bank-fintech/utreder-attack-mot-binance-handeln-stoppas",
+     "title": "Utreder attack mot Binance – handeln stoppas",
+     "published": "2026-10-30T07:00:06+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/realtid.svg",
+      "source_url": "https://www.realtid.se/_next/static/media/logo.1b3426b7.svg",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/realtid.png"
+     }
+    },
+    {
+     "outlet": "mbl",
+     "outlet_name": "mbl.is",
+     "url": "https://mbl.is/frettir/erlent/2026/10/30/tolvuaras_a_staerstu_rafmyntakaupholl_heims",
+     "title": "Tölvuárás á stærstu rafmyntakauphöll heims",
+     "published": "2026-10-30T06:52:23+00:00",
+     "lang": "Icelandic",
+     "language_code": "is",
+     "country": "IS",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": null
+    },
+    {
+     "outlet": "aamulehti",
+     "outlet_name": "Aamulehti",
+     "url": "https://aamulehti.fi/talous/art-2000012376893.html",
+     "title": "Kryptomarkkinat järkkyvät: Maailman suurin krypto­pörssi saatettiin hakkeroida",
+     "published": "2026-10-30T04:28:00+00:00",
+     "lang": "Finnish",
+     "language_code": "fi",
+     "country": "FI",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/aamulehti.svg",
+      "source_url": "https://www.aamulehti.fi/_next/static/media/al-favicon.055888ec.svg",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/aamulehti.png"
+     }
+    },
+    {
+     "outlet": "ruv",
+     "outlet_name": "RÚV",
+     "url": "https://ruv.is/frettir/erlent/2026-10-30-milljordum-stolid-i-tolvuaras-a-rafmyntakaupholl-491277",
+     "title": "Milljörðum stolið í tölvuárás á rafmyntakauphöll",
+     "published": "2026-10-30T04:25:36+00:00",
+     "lang": "Icelandic",
+     "language_code": "is",
+     "country": "IS",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/ruv.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:R%C3%9AV_ohf_2019_logo.svg",
+      "author": "RÚV",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Wikimedia Commons",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/ruv.png"
+     }
+    },
+    {
+     "outlet": "yle",
+     "outlet_name": "Yle Uutiset",
+     "url": "https://yle.fi/a/7-10107836?origin=rss",
+     "title": "Miljardbelopp stulet i misstänkt dataintrång hos kryptovalutabörsen Binance",
+     "published": "2026-10-30T03:56:02+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "FI",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/yle.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Yle_Uutiset_Logo_2024.svg",
+      "author": "Yleisradio",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Wikimedia Commons",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/yle.png"
+     }
+    },
+    {
+     "outlet": "dn",
+     "outlet_name": "Dagens Næringsliv",
+     "url": "https://dn.no/utenriks/binance/kryptovaluta/hacking/historiens-storste-kryptotyveri-bekreftes-60-mrd-pa-avveier/2-1-2066534",
+     "title": "Historiens største kryptotyveri bekreftes – 60 mrd. på avveier",
+     "published": "2026-10-30T01:44:33+00:00",
+     "lang": "Norwegian",
+     "language_code": "no",
+     "country": "NO",
+     "source_type": "national",
+     "paywall": true,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/dn.webp",
+      "source_url": "https://stc.dngroup.com/cpp/dn/icons/apple-icon-57x57.png",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/dn.webp"
+     }
+    },
+    {
+     "outlet": "tv4.se",
+     "outlet_name": "TV4",
+     "url": "https://tv4.se/artikel/tt-261030-bitcoin1-fc560431/utreder-attack-mot-kryptobors-stoppar-handel",
+     "title": "Utreder attack mot kryptobörs – stoppar handel",
+     "published": "2026-10-30T00:29:31+00:00",
+     "lang": "Swedish",
+     "language_code": "sv",
+     "country": "SE",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": null
+    },
+    {
+     "outlet": "kaupr",
+     "outlet_name": "Kaupr",
+     "url": "https://kaupr.io/nyheter/dette-er-status-i-binance-hacket",
+     "title": "Dette er status i Binance-hacket",
+     "published": "2026-10-30",
+     "lang": "Norwegian",
+     "language_code": "no",
+     "country": "NO",
+     "source_type": "national",
+     "paywall": false,
+     "primary": false,
+     "logo": {
+      "kind": "logo",
+      "file_url": "https://nordiccrypto.no/assets/img/logos/kaupr.webp",
+      "source_url": "https://cdn.prod.website-files.com/668a402c429f7e0ef24db439/66a0f51df4856269e52da020_Kaupr%20Logo.jpg",
+      "author": null,
+      "license": null,
+      "license_url": null,
+      "credit": "Official website",
+      "raster_url": "https://nordiccrypto.no/assets/img/logos/kaupr.webp"
+     },
+     "source_note": "Kaupr is a news source only. Nordic Crypto does not treat Kaupr as a sponsor."
     }
    ],
    "coverage": {
-    "count": 56,
+    "count": 67,
     "by_country": [
      {
       "country": "NO",
-      "count": 17,
-      "share": 0.3036
+      "count": 19,
+      "share": 0.2836
      },
      {
       "country": "SE",
-      "count": 21,
-      "share": 0.375
+      "count": 25,
+      "share": 0.3731
      },
      {
       "country": "DK",
       "count": 8,
-      "share": 0.1429
+      "share": 0.1194
      },
      {
       "country": "FI",
-      "count": 7,
-      "share": 0.125
+      "count": 10,
+      "share": 0.1493
      },
      {
       "country": "IS",
-      "count": 3,
-      "share": 0.0536
+      "count": 5,
+      "share": 0.0746
      }
     ],
     "by_source_type": [
      {
       "type": "national",
-      "count": 56,
+      "count": 67,
       "share": 1.0
      },
      {
