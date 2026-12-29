@@ -23,10 +23,16 @@ URL_RE = re.compile(r"https?://\S+")
 
 
 def probe(path):
-    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height,r_frame_rate",
                           "-show_entries", "format=duration", "-of", "json", path], capture_output=True, text=True, check=True)
     d = json.loads(out.stdout)
-    return d["streams"][0]["width"], d["streams"][0]["height"], float(d["format"]["duration"])
+    v = next((s for s in d["streams"] if s.get("codec_type") == "video"), None)
+    has_audio = any(s.get("codec_type") == "audio" for s in d["streams"])
+    if not v:
+        raise ValueError("no video stream")
+    num, _, den = (v.get("r_frame_rate") or "0/1").partition("/")
+    fps = int(num) / int(den) if den and int(den) else 0.0
+    return v["width"], v["height"], float(d["format"]["duration"]), fps, has_audio
 
 
 def check(meta, folder=None):
@@ -60,11 +66,15 @@ def check(meta, folder=None):
         if not os.path.exists(video):
             err.append("video file missing")
         else:
-            w, h, dur = probe(video)
+            w, h, dur, fps, has_audio = probe(video)
             if meta.get("short") and ((w, h) != (1080, 1920) or dur > 60):
                 err.append(f"Short must be 1080x1920 and ≤60 s (got {w}x{h}, {dur:.0f} s)")
             if not meta.get("short") and (w, h) != (1920, 1080):
                 err.append(f"long-form must be 1920x1080 (got {w}x{h})")
+            if fps < 24:
+                err.append(f"frame rate below 24 fps (got {fps:.1f})")
+            if not has_audio:
+                err.append("audio stream missing")
     return err
 
 

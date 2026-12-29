@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Upload checked jobs from build/youtube/<id>/ to @NordicCryptoTV (YouTube Data API v3).
 
-  python3 tools/youtube_video_upload.py build/youtube [--dry-run]
+  python3 tools/youtube_video_upload.py build/youtube [--dry-run] [--require-jobs]
 Each video goes in as private with publishAt (YouTube makes it public at that time), containsSyntheticMedia,
 English languages, category 25, not made for kids. Then thumbnail (long-form only), captions, playlists.
 Re-runs the rule checks: a failing job is skipped and reported. data/youtube_posted.json records every upload;
@@ -95,11 +95,19 @@ def extras(at, folder, meta, vid):
     return notes
 
 
-def main():
-    root = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else os.path.join(ROOT, "build", "youtube")
-    dry = "--dry-run" in sys.argv
-    posted = json.load(open(POSTED)) if os.path.exists(POSTED) else {}
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    root = argv[0] if argv and not argv[0].startswith("-") else os.path.join(ROOT, "build", "youtube")
+    dry = "--dry-run" in argv
+    require_jobs = "--require-jobs" in argv
+    posted = {}
+    if os.path.exists(POSTED):
+        with open(POSTED, encoding="utf-8") as pf:
+            posted = json.load(pf)
     jobs = sorted(n for n in os.listdir(root) if os.path.isfile(os.path.join(root, n, "meta.json"))) if os.path.isdir(root) else []
+    if not jobs:
+        print(f"no YouTube jobs found in {root}")
+        sys.exit(1 if require_jobs else 0)
     at, failed = None, []
     for name in jobs:
         folder = os.path.join(root, name)

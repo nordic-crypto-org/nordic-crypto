@@ -73,10 +73,17 @@ class Lint(unittest.TestCase):
 
     def test_short_dimensions(self):
         with tempfile.TemporaryDirectory() as tmp:
-            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=1920x1080:d=2", "-pix_fmt", "yuv420p",
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=1920x1080:r=25:d=2",
+                            "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest", "-pix_fmt", "yuv420p",
                             os.path.join(tmp, "video.mp4")], check=True)
             self.assertEqual(youtube_lint.check(weekly(), tmp), [])
             self.assertTrue(any("1080x1920" in e for e in youtube_lint.check(story(), tmp)))
+
+    def test_missing_audio_fails_lint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=1920x1080:r=25:d=1",
+                            "-pix_fmt", "yuv420p", os.path.join(tmp, "video.mp4")], check=True)
+            self.assertTrue(any("audio" in e for e in youtube_lint.check(weekly(), tmp)))
 
 
 class Upload(unittest.TestCase):
@@ -90,11 +97,34 @@ class Upload(unittest.TestCase):
 
     def test_live_issues_recorded(self):
         import json
-        posted = json.load(open(youtube_video_upload.POSTED))
+        with open(youtube_video_upload.POSTED, encoding="utf-8") as f:
+            posted = json.load(f)
         self.assertEqual(posted["weekly-002"]["video_id"], "HIM3xDX5qDk")
-        issues = {i["id"]: i for i in json.load(open(os.path.join(ROOT, "newsletter", "published", "issues.json")))["issues"]}
+        with open(os.path.join(ROOT, "newsletter", "published", "issues.json"), encoding="utf-8") as f:
+            issues = {i["id"]: i for i in json.load(f)["issues"]}
         self.assertTrue(issues["002"]["video"]["youtube"].endswith("HIM3xDX5qDk"))
         self.assertTrue(issues["001"]["video"]["youtube"].endswith("KUuaJdDTavc"))
+
+    def test_require_jobs_fails_on_empty_dir(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(SystemExit) as cm:
+                youtube_video_upload.main([tmp, "--require-jobs"])
+            self.assertEqual(cm.exception.code, 1)
+
+
+class RenderStaleness(unittest.TestCase):
+    def test_stale_weekly_fails_loudly(self):
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            issues_p = os.path.join(tmp, "issues.json")
+            posted_p = os.path.join(tmp, "posted.json")
+            with open(issues_p, "w", encoding="utf-8") as f:
+                json.dump({"issues": [{"id": "009", "date": "2026-12-06", "video": {"youtube": "https://youtu.be/x"}}]}, f)
+            with open(posted_p, "w", encoding="utf-8") as f:
+                json.dump({"weekly-009": {"video_id": "x"}}, f)
+            self.assertEqual(youtube_render.weekly(today=dt.date(2026, 12, 12), issues_path=issues_p, posted_path=posted_p), 0)
+            with self.assertRaises(SystemExit):
+                youtube_render.weekly(today=dt.date(2026, 12, 20), issues_path=issues_p, posted_path=posted_p)
 
 
 class Captions(unittest.TestCase):
