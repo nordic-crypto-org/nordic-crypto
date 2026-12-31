@@ -1,7 +1,7 @@
 {
  "api_version": "1",
  "name": "Nordic Crypto",
- "generated_at": "2026-12-30T10:56:48Z",
+ "generated_at": "2026-12-31T11:16:21Z",
  "preview": false,
  "source": "Cloudflare Web Analytics",
  "status": "ok",
@@ -9,8 +9,8 @@
  "note": "Aggregate counts from Cloudflare Web Analytics, which uses no cookies. visits is Cloudflare's visit count (a page view that arrives from another site or with no referrer); pageviews counts every page load. For each of the last 30 UTC days, paths lists visits and page views per page path, with query strings and fragments removed. Days are UTC dates. Weeks are ISO weeks (Monday to Sunday). partial is true for a period that is not finished or that starts before the first day with data.",
  "schema": 2,
  "first_date": "2026-10-17",
- "last_date": "2026-12-30",
- "updated_at": "2026-12-30T10:56:48Z",
+ "last_date": "2026-12-31",
+ "updated_at": "2026-12-31T11:16:21Z",
  "daily": [
   {
    "date": "2026-10-17",
@@ -240,8 +240,7 @@
   {
    "date": "2026-12-01",
    "visits": 0,
-   "pageviews": 0,
-   "paths": []
+   "pageviews": 0
   },
   {
    "date": "2026-12-02",
@@ -476,6 +475,18 @@
    "date": "2026-12-30",
    "visits": 0,
    "pageviews": 0,
+   "paths": [
+    {
+     "path": "/player",
+     "visits": 1,
+     "pageviews": 1
+    }
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "visits": 0,
+   "pageviews": 0,
    "partial": true,
    "paths": []
   }
@@ -583,7 +594,7 @@
   {
    "week": "2026-W53",
    "start": "2026-12-28",
-   "days": 3,
+   "days": 4,
    "visits": 0,
    "pageviews": 0,
    "end": "2027-01-03",
@@ -607,7 +618,7 @@
   },
   {
    "month": "2026-12",
-   "days": 30,
+   "days": 31,
    "visits": 20,
    "pageviews": 20,
    "partial": true
