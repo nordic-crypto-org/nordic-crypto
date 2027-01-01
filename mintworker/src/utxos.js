@@ -71,7 +71,7 @@ const COINBASE_MATURITY = { nexaMainnet: 5000, nexa: 100, bch: 100 };
 // A Nexa coinbase has no inputs (1-byte version, then input count 0); a BCH
 // coinbase has one input spending the null outpoint. A failed lookup throws,
 // and lookupUtxos returns null.
-function matureCheck(chain, call) {
+export function matureCheck(chain, call) {
   let tip = null;
   return async (row) => {
     const height = Number(row.height);

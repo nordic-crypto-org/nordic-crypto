@@ -181,6 +181,59 @@ test("an empty chipnet wallet is unfunded, and a later coin is spent from vout 0
   assert.equal(broadcasts, 2);
 });
 
+test("setup skips a coinbase output until it is 100 blocks deep", async () => {
+  const tip = 500000;
+  // Raw transactions: a Nexa coinbase has no inputs, a BCH coinbase spends the null outpoint.
+  const raw = {
+    ["cb".repeat(32)]: "00" + "00" + "01",
+    ["22".repeat(32)]: "00" + "01" + "00",
+    ["cc".repeat(32)]: "02000000" + "01" + "00".repeat(32) + "ffffffff" + "00",
+    ["44".repeat(32)]: "02000000" + "01" + "ab".repeat(32) + "00000000" + "00",
+  };
+  const run = async (chain, key, coins, coinbase) => {
+    const spent = [];
+    const result = await setupChain(signingEnv({ [chain === "nexa" ? "NEXA_HOT_KEY" : "BCH_HOT_KEY"]: key }), chain, {
+      request: async (_url, method, params) => {
+        if (method === "blockchain.headers.subscribe") return { ok: true, result: { height: tip, hex: "" } };
+        if (method === "blockchain.transaction.get") return { ok: true, result: raw[params[0]] };
+        return { ok: true, result: coins };
+      },
+      // The node refuses a spend of the coinbase while it is immature.
+      broadcast: async (_chain, hex) => {
+        const uses = hex.includes(coinbase.id);
+        spent.push(uses ? "coinbase" : "honest");
+        return uses && tip + 1 - coinbase.height < 100 ? { ok: false, error: "bad-txns-premature-spend-of-coinbase" } : { ok: true };
+      },
+    });
+    return { result, spent };
+  };
+
+  const hot = PrivateKey.fromRandom("testnet").toWIF();
+  const nexaAt = (height) => run("nexa", hot, [
+    { outpoint_hash: "aa".repeat(32), tx_hash: "22".repeat(32), tx_pos: 0, value: 30000, height: tip - 10 },
+    { outpoint_hash: "bb".repeat(32), tx_hash: "cb".repeat(32), tx_pos: 0, value: 5000000000, height },
+  ], { id: "bb".repeat(32), height });
+  const nexaYoung = await nexaAt(tip - 10);
+  assert.equal(nexaYoung.result.ok, true, nexaYoung.result.reason);
+  assert.deepEqual(nexaYoung.spent, ["honest"]);
+  const nexaMature = await nexaAt(tip - 99);
+  assert.equal(nexaMature.result.ok, true, nexaMature.result.reason);
+  assert.deepEqual(nexaMature.spent, ["coinbase"]);
+
+  const secret = freshBchKey();
+  const bchAt = (height) => run("bch", secret, [
+    { tx_hash: "44".repeat(32), tx_pos: 1, value: 80000, height: tip - 10 },
+    { tx_hash: "cc".repeat(32), tx_pos: 0, value: 312500000, height },
+  ], { id: "cc".repeat(32), height });
+  const bchYoung = await bchAt(tip - 10);
+  assert.equal(bchYoung.result.ok, true, bchYoung.result.reason);
+  assert.deepEqual(bchYoung.spent, ["honest", "honest"]);
+  const bchMature = await bchAt(tip - 99);
+  assert.equal(bchMature.result.ok, true, bchMature.result.reason);
+  assert.equal(bchMature.result.public_id, "cc".repeat(32));
+  assert.deepEqual(bchMature.spent, ["coinbase"]);
+});
+
 test("a Nexa group id is recorded and a mint can read it without the var", async () => {
   const hot = PrivateKey.fromRandom("testnet");
   const env = signingEnv({ NEXA_HOT_KEY: hot.toWIF() });

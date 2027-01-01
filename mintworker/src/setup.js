@@ -8,6 +8,7 @@ import { wifVersion } from "./bch/crypto.js";
 import { nexaAddressOf } from "./nexa/message.js";
 import { signNexaGroup } from "./nexa/sign.js";
 import { loadHotKey, signingEnabled } from "./secrets.js";
+import { matureCheck } from "./utxos.js";
 
 export const BCH_GENESIS_MIN = 800 + 546 + 400;
 export const BCH_PREP_MIN = BCH_GENESIS_MIN + 400;
@@ -111,18 +112,36 @@ function bchCoins(result) {
     .filter((row) => row.satoshis > 0);
 }
 
-async function defaultList(chain, address) {
+// A coinbase output paid to the hot address cannot be spent until it is
+// mature, so it is left out. A failed maturity lookup returns null.
+async function matureRows(chain, result, call) {
+  const mature = matureCheck(chain, call);
+  const rows = [];
+  try {
+    for (const row of rowsOf(result)) {
+      if (row && (await mature(row))) rows.push(row);
+    }
+  } catch {
+    return null;
+  }
+  return rows;
+}
+
+async function defaultList(chain, address, request = electrumRequest) {
   if (chain === "nexa") {
-    const res = await electrumRequest(NEXA_ELECTRUM, "blockchain.address.listunspent", [address, "exclude_tokens"]);
-    return res && res.ok ? nexaCoins(res.result) : null;
+    const call = (method, params) => request(NEXA_ELECTRUM, method, params);
+    const res = await call("blockchain.address.listunspent", [address, "exclude_tokens"]);
+    const rows = res && res.ok ? await matureRows("nexa", res.result, call) : null;
+    return rows ? nexaCoins(rows) : null;
   }
-  let last = null;
   for (const url of BCH_ELECTRUM) {
-    const res = await electrumRequest(url, "blockchain.address.listunspent", [address]);
-    if (res && res.ok) return bchCoins(res.result);
-    last = res;
+    const call = (method, params) => request(url, method, params);
+    const res = await call("blockchain.address.listunspent", [address]);
+    if (!res || !res.ok) continue;
+    const rows = await matureRows("bch", res.result, call);
+    return rows ? bchCoins(rows) : null;
   }
-  return last && last.ok ? bchCoins(last.result) : null;
+  return null;
 }
 
 async function defaultBroadcast(chain, hex) {
@@ -276,7 +295,7 @@ export async function setupChain(env, chain, deps = {}) {
   if (isMainnetAddress(chain, hot)) return { ok: false, reason: "mainnet_address", chain };
   if (named && named !== hot) return { ok: false, reason: "address_mismatch", chain };
 
-  const list = deps.listUnspent || defaultList;
+  const list = deps.listUnspent || ((c, address) => defaultList(c, address, deps.request));
   const broadcast = deps.broadcast || defaultBroadcast;
   const created = chain === "nexa"
     ? await createNexa({ secret, hot, list, broadcast })
