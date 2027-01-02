@@ -304,6 +304,45 @@ test("a Bitcoin Cash lookup keeps the minting output and one funding coin", asyn
   assert.equal(JSON.stringify(got).includes(secret), false);
 });
 
+test("a lookup skips a coinbase output until it is 100 blocks deep", async () => {
+  const tip = 500000;
+  const hot = nexaKey();
+  const parent = parentGroup();
+  const auth = GroupToken.authFlags.AUTHORITY | GroupToken.authFlags.MINT | GroupToken.authFlags.BATON | GroupToken.authFlags.SUBGROUP;
+  // Raw transactions: a Nexa coinbase has no inputs, a BCH coinbase spends the null outpoint.
+  const raw = {
+    ["cb".repeat(32)]: "00" + "00" + "01",
+    ["22".repeat(32)]: "00" + "01" + "00",
+    ["cc".repeat(32)]: "02000000" + "01" + "00".repeat(32) + "ffffffff" + "00",
+    ["44".repeat(32)]: "02000000" + "01" + "ab".repeat(32) + "00000000" + "00",
+  };
+  const chainWith = (coins) => async (_url, method, params) => {
+    if (method === "blockchain.headers.subscribe") return { ok: true, result: { height: tip, hex: "" } };
+    if (method === "blockchain.transaction.get") return { ok: true, result: raw[params[0]] };
+    if (method === "token.address.listunspent") {
+      return { ok: true, result: { unspent: [{ outpoint_hash: "11".repeat(32), value: 2000, group: parent, token_amount: auth.toString() }] } };
+    }
+    return { ok: true, result: coins };
+  };
+  const nexaAt = (height) => lookupUtxos({ NEXA_PARENT_GROUP: parent }, "nexa", hot.toWIF(), chainWith([
+    { outpoint_hash: "aa".repeat(32), tx_hash: "22".repeat(32), tx_pos: 0, value: 3000000, height: tip - 10 },
+    { outpoint_hash: "bb".repeat(32), tx_hash: "cb".repeat(32), tx_pos: 0, value: 6000000, height },
+  ]));
+  assert.deepEqual((await nexaAt(tip - 10)).funds.map((f) => f.satoshis), [3000000]);
+  assert.deepEqual((await nexaAt(tip - 98)).funds.map((f) => f.satoshis), [3000000]);
+  assert.deepEqual((await nexaAt(tip - 99)).funds.map((f) => f.satoshis), [6000000]);
+
+  const secret = freshBchKey();
+  const category = "33".repeat(32);
+  const bchAt = (height) => lookupUtxos({ BCH_CATEGORY: category }, "bch", secret, chainWith([
+    { tx_hash: "11".repeat(32), tx_pos: 0, value: 800, height: 1, token_data: { category, amount: "0", nft: { capability: "minting", commitment: "" } } },
+    { tx_hash: "44".repeat(32), tx_pos: 1, value: 80000, height: tip - 10 },
+    { tx_hash: "cc".repeat(32), tx_pos: 0, value: 312500000, height },
+  ]));
+  assert.equal((await bchAt(tip - 10)).funding.satoshis, 80000);
+  assert.equal((await bchAt(tip - 99)).funding.satoshis, 312500000);
+});
+
 test("a refill row is the incoming satoshis and the txid", () => {
   const address = "bchtest:qqexample";
   const row = refillFromTx({

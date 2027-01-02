@@ -60,6 +60,38 @@ async function firstOk(urls, method, params, request) {
   return last;
 }
 
+// A coinbase output can be spent once tip + 1 - height >= maturity. Nexa
+// mainnet is 5000 blocks; Nexa testnet and regtest, and BCH on every network,
+// are 100. The servers read here are Nexa testnet and chipnet.
+const COINBASE_MATURITY = { nexaMainnet: 5000, nexa: 100, bch: 100 };
+
+// listunspent gives the height but not whether the output is a coinbase.
+// Only a confirmed coin younger than maturity can be an immature coinbase,
+// so the tip and that coin's raw transaction are read for those alone.
+// A Nexa coinbase has no inputs (1-byte version, then input count 0); a BCH
+// coinbase has one input spending the null outpoint. A failed lookup throws,
+// and lookupUtxos returns null.
+function matureCheck(chain, call) {
+  let tip = null;
+  return async (row) => {
+    const height = Number(row.height);
+    if (!(height > 0)) return true;
+    if (tip === null) {
+      const res = await call("blockchain.headers.subscribe", []);
+      tip = Number(res && res.ok && res.result ? res.result.height : NaN);
+      if (!Number.isSafeInteger(tip)) throw new Error("tip_unavailable");
+    }
+    if (tip + 1 - height >= COINBASE_MATURITY[chain]) return true;
+    const got = await call("blockchain.transaction.get", [row.tx_hash]);
+    if (!got || !got.ok || typeof got.result !== "string") throw new Error("tx_unavailable");
+    const hex = got.result.toLowerCase();
+    const coinbase = chain === "nexa"
+      ? hex.slice(2, 4) === "00"
+      : hex.slice(8, 82) === "01" + "00".repeat(32) + "ffffffff";
+    return !coinbase;
+  };
+}
+
 async function nexaUtxos(env, secret, request) {
   const configured = await tokenConfig(env, "nexa");
   const parent = configured ? configured.public_id : "";
@@ -87,7 +119,9 @@ async function nexaUtxos(env, secret, request) {
   let sum = 0;
   const plain = rowsOf(coins.result).filter((row) => row.outpoint_hash && row.value != null);
   plain.sort((a, b) => Number(b.value) - Number(a.value));
+  const mature = matureCheck("nexa", (method, params) => request(NEXA_ELECTRUM, method, params));
   for (const row of plain) {
+    if (!(await mature(row))) continue;
     funds.push({ outpoint: row.outpoint_hash, satoshis: Number(row.value) });
     sum += Number(row.value);
     if (sum >= need || funds.length >= 8) break;
@@ -117,7 +151,12 @@ async function bchUtxos(env, secret, request) {
   const need = 800 + caps.bch.airdrop + Math.min(400, caps.bch.network) + 546;
   const plain = rows.filter((row) => !tokenOf(row) && row.tx_hash && row.tx_pos != null);
   plain.sort((a, b) => Number(b.value) - Number(a.value));
-  const funding = plain.find((row) => Number(row.value) >= need);
+  const mature = matureCheck("bch", (method, params) => firstOk(BCH_ELECTRUM, method, params, request));
+  let funding = null;
+  for (const row of plain) {
+    if (Number(row.value) < need) break;
+    if (await mature(row)) { funding = row; break; }
+  }
   if (!funding) return null;
   return {
     minting,
