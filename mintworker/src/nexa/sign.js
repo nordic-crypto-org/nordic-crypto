@@ -55,7 +55,9 @@ export function signNexaMint({
     throw err;
   }
   const opReturn = ScriptFactory.buildNFTDescription(zipUrl, zipHash);
-  const subBuf = GroupToken.generateSubgroupId(parentGroup, zipHash);
+  // zipHash is in display order (byte-reversed), which buildNFTDescription
+  // reverses back. The subgroup data must be the raw sha256d of the zip too.
+  const subBuf = GroupToken.generateSubgroupId(parentGroup, Buffer.from(zipHash, "hex").reverse());
   const subgroup = new Address(subBuf, Networks.testnet, AddressType.GroupIdAddress).toString();
   const airdropSats = UnitUtils.parseNEXA(String(airdropNexa));
   const builder = new TransactionBuilder();
