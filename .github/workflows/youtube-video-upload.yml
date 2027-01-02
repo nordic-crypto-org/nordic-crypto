@@ -24,7 +24,7 @@ jobs:
   upload:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.conclusion != 'cancelled')
+      (github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     environment: youtube
@@ -38,7 +38,7 @@ jobs:
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - uses: actions/download-artifact@v4
-        continue-on-error: true
+        continue-on-error: ${{ github.event_name != 'workflow_dispatch' }}
         with:
           name: youtube-jobs
           path: build/youtube
@@ -50,10 +50,12 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           DRY_RUN: ${{ inputs.dry_run }}
+          REQUIRE_JOBS: ${{ github.event_name == 'workflow_dispatch' }}
         run: |
           set -o pipefail
           args=()
           [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+          [ "$REQUIRE_JOBS" = "true" ] && args+=(--require-jobs)
           python3 tools/youtube_video_upload.py build/youtube "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit upload state
         if: always()

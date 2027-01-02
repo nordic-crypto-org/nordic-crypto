@@ -66,13 +66,19 @@ jobs:
           for d in build/youtube/*/; do
             [ -f "$d/video.mp4" ] && ffmpeg -v error -y -i "$d/video.mp4" -vf "fps=1/10,scale=320:-1,tile=4x4" -frames:v 1 "$d/contact-sheet.png" || true
           done
-      - uses: actions/upload-artifact@v4
+      - name: Check rendered jobs
+        id: jobs
         if: github.event_name != 'pull_request'
+        run: |
+          count=$(find build/youtube -maxdepth 2 -name meta.json 2>/dev/null | wc -l | tr -d ' ')
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request' && steps.jobs.outputs.count != '0'
         with:
           name: youtube-jobs
           path: build/youtube/
           retention-days: 14
-          if-no-files-found: ignore
+          if-no-files-found: error
       - name: Fail when a video failed the rule checks
         if: github.event_name != 'pull_request' && steps.lint.outputs.status != '0'
         run: |
