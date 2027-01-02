@@ -367,12 +367,19 @@ def run_d1(root=ROOT, ids=None, dry=False, translate=None, log=print, workers=6,
         store = d1_store.open_remote()
     tdoc = load(os.path.join(root, "data", "title_i18n.json"), {"items": {}})
     catalogue = tdoc.get("items") or {}
-    rows = store.query("SELECT id, payload FROM stories WHERE review_status=?", ["approved"])
-    stories = []
+    rows = store.query("SELECT id, summary, payload, updated_at FROM stories WHERE review_status=?", ["approved"])
+    stories, seen = [], {}
     for r in rows:
         it = json.loads(r["payload"])
         if it.get("id") and not it.get("own_story") and (not ids or it["id"] in ids):
+            # the summary column is the reviewed English text; translations of an older summary count as missing
+            summary = (r.get("summary") or "").strip()
+            if summary:
+                it["summary"] = summary
+            if it.get("summary_i18n") and (it.get("summary_i18n_source") or summary).strip() != (it.get("summary") or "").strip():
+                it.pop("summary_i18n")
             stories.append(it)
+            seen[r["id"]] = (r["payload"], r["updated_at"])
     todo = [(i, plan(i, catalogue, {})) for i in stories]
     todo = [(i, need) for i, need in todo if need]
     n_texts = sum(len(f) for _, need in todo for f in need.values())
@@ -413,10 +420,14 @@ def run_d1(root=ROOT, ids=None, dry=False, translate=None, log=print, workers=6,
         if si:
             item["summary_i18n"] = {l: si[l] for l in LANGS if si.get(l)}
             item["summary_i18n_source"] = summary
-        store.execute(
-            "UPDATE stories SET payload=?, content_hash=?, updated_at=? WHERE id=?",
-            [d1_store.dumps(item), d1_store.digest(item), now, sid],
-        )
+        # only if the row is still the one read: a review during the model calls wins, the next run redoes this story
+        payload, read_at = seen[sid]
+        if not store.query(
+            "UPDATE stories SET payload=?, content_hash=?, updated_at=? WHERE id=? AND payload=? AND updated_at IS ? RETURNING id",
+            [d1_store.dumps(item), d1_store.digest(item), now, sid, payload, read_at],
+        ):
+            log(f"story-translate --d1 {sid}: changed during translation, left for the next run")
+            continue
         d1_store.audit(store, "story", sid, "translate", "story_translate", now, d1_store.dumps({"langs": len(got)}))
         updated += 1
     log(f"story-translate --d1: updated {updated} D1 stories")
